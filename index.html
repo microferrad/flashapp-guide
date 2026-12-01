@@ -264,7 +264,7 @@ the brine's density, viscosity and thermal conductivity, but it never appears in
 <tr>
 <td>Fraction P, Fraction T</td>
 <td>Temperature or pressure, vapor fraction</td>
-<td>All points with that vapor fraction</td>
+<td>All points with that vapor fraction; with water, three-phase, V/(V+L) of the hydrocarbon phases</td>
 </tr>
 </tbody>
 </table></div>
@@ -635,7 +635,8 @@ fraction staying within ±20 % of its correlation value, and a multiplier on the
   is the brine correlation's. With water, the bubble point is where hydrocarbon vapor forms from the liquid; the dew
   points are listed separately as hydrocarbon dew points (hydrocarbon liquid forms) and water dew points (an aqueous
   phase forms), each with whatever other phases are present; the incipient phase is shown at 0 % beside them. The
-  vapor-fraction points still treat water as an ordinary component.</li>
+  vapor-fraction points (Fraction P, Fraction T) with water use V/(V+L) of the hydrocarbon phases, the aqueous phase
+  not counted, as the vapor-fraction lines of the phase diagram.</li>
 <li><strong>Brine correlations</strong>: density 0–275 °C to 200 MPa and 0–5.7 mol/kg; viscosity 20–300 °C (most accurate up to
   150 °C); thermal conductivity 20–330 °C and 0–5 mol/kg, no pressure effect. Outside these ranges they are
   extrapolated.</li>
