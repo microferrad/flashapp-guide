@@ -239,17 +239,17 @@ the brine's density, viscosity and thermal conductivity, but it never appears in
 <tr>
 <td>TV</td>
 <td>Temperature, molar volume</td>
-<td></td>
+<td>Three-phase with water</td>
 </tr>
 <tr>
 <td>UV, SV</td>
 <td>Internal energy or entropy, molar volume</td>
-<td></td>
+<td>Three-phase with water</td>
 </tr>
 <tr>
 <td>PU</td>
 <td>Pressure, internal energy</td>
-<td></td>
+<td>Three-phase with water; all solutions where several exist</td>
 </tr>
 <tr>
 <td>Bubble P, Dew P</td>
@@ -630,8 +630,9 @@ fraction staying within ±20 % of its correlation value, and a multiplier on the
 <li><strong>Phases</strong>: at most three — vapor, one hydrocarbon liquid and aqueous. No solids, ice, hydrates or wax; no second
   hydrocarbon liquid (the app reports when one would form).</li>
 <li><strong>Salt</strong>: NaCl only, given as molality of the water.</li>
-<li><strong>Three-phase flashes</strong>: PT, PH, PS, TH and TS. The other specifications (TV, UV, SV, PU, bubble and dew points,
-  fraction lines) treat water as an ordinary component.</li>
+<li><strong>Three-phase flashes</strong>: PT, PH, PS, TH, TS, TV, UV, SV and PU. With water, the volume and internal energy
+  (U = H − PV) of a specification are the values the results show, so the aqueous volume is the brine correlation's.
+  Bubble and dew points, and the fraction lines, still treat water as an ordinary component.</li>
 <li><strong>Brine correlations</strong>: density 0–275 °C to 200 MPa and 0–5.7 mol/kg; viscosity 20–300 °C (most accurate up to
   150 °C); thermal conductivity 20–330 °C and 0–5 mol/kg, no pressure effect. Outside these ranges they are
   extrapolated.</li>
