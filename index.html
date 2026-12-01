@@ -254,12 +254,12 @@ the brine's density, viscosity and thermal conductivity, but it never appears in
 <tr>
 <td>Bubble P, Dew P</td>
 <td>Temperature</td>
-<td>Saturation pressure</td>
+<td>Saturation pressure; with water, three-phase (hydrocarbon and water dew points)</td>
 </tr>
 <tr>
 <td>Bubble T, Dew T</td>
 <td>Pressure</td>
-<td>Saturation temperature</td>
+<td>Saturation temperature; with water, three-phase</td>
 </tr>
 <tr>
 <td>Fraction P, Fraction T</td>
@@ -630,9 +630,12 @@ fraction staying within ±20 % of its correlation value, and a multiplier on the
 <li><strong>Phases</strong>: at most three — vapor, one hydrocarbon liquid and aqueous. No solids, ice, hydrates or wax; no second
   hydrocarbon liquid (the app reports when one would form).</li>
 <li><strong>Salt</strong>: NaCl only, given as molality of the water.</li>
-<li><strong>Three-phase flashes</strong>: PT, PH, PS, TH, TS, TV, UV, SV and PU. With water, the volume and internal energy
-  (U = H − PV) of a specification are the values the results show, so the aqueous volume is the brine correlation's.
-  Bubble and dew points, and the fraction lines, still treat water as an ordinary component.</li>
+<li><strong>Three-phase flashes</strong>: PT, PH, PS, TH, TS, TV, UV, SV and PU, and the bubble and dew points. With water, the
+  volume and internal energy (U = H − PV) of a specification are the values the results show, so the aqueous volume
+  is the brine correlation's. With water, the bubble point is where hydrocarbon vapor forms from the liquid; the dew
+  points are listed separately as hydrocarbon dew points (hydrocarbon liquid forms) and water dew points (an aqueous
+  phase forms), each with whatever other phases are present; the incipient phase is shown at 0 % beside them. The
+  vapor-fraction points still treat water as an ordinary component.</li>
 <li><strong>Brine correlations</strong>: density 0–275 °C to 200 MPa and 0–5.7 mol/kg; viscosity 20–300 °C (most accurate up to
   150 °C); thermal conductivity 20–330 °C and 0–5 mol/kg, no pressure effect. Outside these ranges they are
   extrapolated.</li>
