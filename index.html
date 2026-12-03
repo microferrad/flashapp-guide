@@ -114,6 +114,10 @@ settings are back when you open it again.</p>
 <li><strong>Remove a component:</strong> tap the <strong>✕</strong> at the end of its line.</li>
 <li><strong>Paste a whole analysis:</strong> tap <strong>Paste…</strong>. Either one component per line, as <code>ID value</code> or <code>name value</code>
   (for example <code>C1 55.0</code>), or one value per line in the order the components are listed.</li>
+<li><strong>Read it from a file:</strong> tap <strong>From file…</strong> and pick a CSV or Excel (.xlsx) file: one component per row, its name
+  or ID in one cell and the mole percent in the last number of the row (header rows are skipped). Separators can be
+  commas, semicolons (with decimal commas) or tabs; from Excel the first worksheet is read. If a name is not
+  recognised, the paste window opens with the file's rows and a message, to correct there.</li>
 </ul>
 <p>The amounts do not need to add up to 100: the app normalises them. A component with zero amount is ignored.</p>
 <h3 id="the-heavy-end-c7">The heavy end (C7+)</h3>
@@ -131,7 +135,8 @@ C7+ mole percent, molar mass (g/mol) and density at 15 °C (g/cm³). Typical den
 <p>For refinery streams, set <strong>Given as</strong> to <strong>Distillation curve</strong>:</p>
 <ul>
 <li><strong>Curve</strong>: ASTM D86, TBP, ASTM D1160 or ASTM D2887 (simulated distillation).</li>
-<li>The points, one per line: percent distilled and temperature in °C, for example <code>10 180</code>. The percentages are by
+<li>The points, one per line: percent distilled and temperature in °C, for example <code>10 180</code>; or tap <strong>From file (CSV
+  or Excel)…</strong> to read them from a file with the percent and the temperature as the first two numbers of each row. The percentages are by
   volume (by weight for D2887). The 50 % point is needed; 10, 30, 50, 70 and 90 % is the usual set, with the initial
   and final boiling points if you have them.</li>
 <li><strong>mol %</strong>: the amount of the distilled fraction in the feed, like the C7+ mole percent.</li>
@@ -756,6 +761,7 @@ fraction staying within ±20 % of its correlation value, and a multiplier on the
 <li>The heavy end can be given as a distillation curve (ASTM D86, D1160, D2887 or TBP) with its gravity; the app
   converts it to TBP, completes it and cuts it into pseudo-components. A chart shows the measured and TBP curves; the
   light ends can be counted inside the curve; the cut size can be chosen.</li>
+<li>Composition and distillation curves can be read from CSV or Excel (.xlsx) files (<strong>From file…</strong>).</li>
 </ul>
 <p><strong>30 November – 1 December 2026</strong></p>
 <ul>
