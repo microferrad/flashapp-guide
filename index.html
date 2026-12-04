@@ -182,7 +182,8 @@ from black-oil data</strong>). Give:</p>
 <li><strong>Stock-tank oil</strong> gravity in °API, <strong>gas gravity</strong> (the average of all the gas released, air = 1), the <strong>GOR</strong> of
   all stages (Sm³/Sm³ at 15 °C and 1 atm, or scf/STB — tap the line under the field to switch; the value is
   converted), and the <strong>reservoir temperature</strong>;</li>
-<li>optionally the <strong>bubble point</strong> at reservoir temperature and <strong>Bo</strong> at the bubble point;</li>
+<li>optionally the <strong>bubble point</strong> at reservoir temperature, and <strong>Bo</strong> at the bubble point (shown beside the fluid's
+  Bo for comparison; it is not matched);</li>
 <li>optionally the <strong>separator stages</strong> before the stock tank, one per line as pressure (bar) and temperature (°C) —
   leave empty if the GOR and gravities are for a single flash to stock-tank conditions — and the <strong>N₂, CO₂, H₂S</strong> in
   the gas;</li>
@@ -192,7 +193,7 @@ from black-oil data</strong>). Give:</p>
 </ul>
 <p>Tap <strong>Convert</strong>. The app builds a gas and a stock-tank oil from these data, recombines them, takes the mixture
 through your separator stages to the stock tank, and adjusts the amounts until the simulated GOR, gas gravity and
-API equal yours; then it adjusts the C7+ molar mass until the bubble point is yours, and Bo if given. The equation of
+API equal yours; then it adjusts the C7+ molar mass until the bubble point is yours. The equation of
 state and the C7+ choices are those of the Models card, so set them first. The table shows each datum beside the
 fluid's value, with the composition and any notes. <strong>Use this fluid</strong> writes the composition and the C7+ (mol %, M,
 density) on the Input page, where you can calculate as usual; the black-oil data stay on their page.</p>
@@ -788,8 +789,8 @@ fraction staying within ±20 % of its correlation value, and a multiplier on the
 <h2 id="whats-new">What's new</h2>
 <p><strong>3 December 2026</strong></p>
 <ul>
-<li>A fluid from black-oil data: oil gravity, gas gravity, GOR, reservoir temperature, and optionally bubble point, Bo
-  and separator stages (<strong>From black-oil data…</strong> on the Input page).</li>
+<li>A fluid from black-oil data: oil gravity, gas gravity, GOR, reservoir temperature, and optionally bubble point and
+  separator stages (Bo is compared) (<strong>From black-oil data…</strong> on the Input page).</li>
 <li>The heavy end can be given as a distillation curve (ASTM D86, D1160, D2887 or TBP) with its gravity; the app
   converts it to TBP, completes it and cuts it into pseudo-components. A chart shows the measured and TBP curves; the
   light ends can be counted inside the curve; the cut size can be chosen. The chart shows the cuts and light ends as
