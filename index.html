@@ -29,6 +29,7 @@ h1{font:700 clamp(32px,4.4vw,50px)/1.05 Montserrat,sans-serif;margin:0 0 14px;te
 .cta a:hover,.cta a:focus-visible{background:#f7f9fa;outline:none}
 .envbox{background:#0f2d39;border:1px solid #24505d;border-radius:18px;padding:10px;--ink:#eef4f6;--muted:#a8c2c9;--grid:#24505d;--q:#4e7884;--accent:#2fa6b3}
 .env{width:100%;height:auto;display:block}
+.envbox{margin:0}.envbox figcaption{font-size:12.5px;color:#a8c2c9;padding:2px 8px 6px}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .scroll{display:flex;gap:6px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto}
 nav a{flex:none;color:var(--ink);text-decoration:none;font:500 14px/1 Inter,sans-serif;padding:9px 12px;border-radius:999px;background:var(--panel)}
@@ -54,7 +55,7 @@ footer a{margin:0 8px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.word{font-size:24px}}
 @media print{nav,footer .top,footer .pdf,.cta{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-size:11pt}h2,h3{break-after:avoid}h2{margin-top:28px}table,figure{break-inside:avoid}
-.band{padding:18px 0}main{max-width:none}a{color:inherit;text-decoration:none}}
+.band{padding:18px 0}header.band{padding:18px 20px}.hero{max-width:640px}main{max-width:none}a{color:inherit;text-decoration:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
 <header class="band">
@@ -70,23 +71,23 @@ body{font-size:11pt}h2,h3{break-after:avoid}h2{margin-top:28px}table,figure{brea
 <p class="lede">How to enter a fluid, run every kind of flash, read the results and envelopes, and use the PVT tools.
 With the methods behind the numbers and how they have been checked.</p>
 <p class="cta"><a class="pdf" href="FlashApp-User-Guide.pdf" download>Download the PDF</a></p></div>
-<div class="envbox"><svg class="env" viewBox="0 0 520 330" role="img" aria-label="Illustration of a phase envelope: bubble line, dew line, critical point and quality lines">
-<g stroke="var(--grid)" stroke-width="1">
-<line x1="50" y1="290" x2="500" y2="290"/><line x1="50" y1="20" x2="50" y2="290"/>
-<line x1="50" y1="220" x2="500" y2="220" stroke-dasharray="2 5"/><line x1="50" y1="150" x2="500" y2="150" stroke-dasharray="2 5"/>
-<line x1="50" y1="80" x2="500" y2="80" stroke-dasharray="2 5"/></g>
-<g fill="none" stroke-width="1.4" stroke="var(--q)">
-<path d="M118 282 C150 200 200 132 252 104"/><path d="M146 284 C190 205 240 150 262 112"/>
-<path d="M176 286 C230 215 270 170 274 120"/></g>
-<path d="M80 286 C120 190 180 120 250 92" fill="none" stroke="#3E8EF7" stroke-width="5" stroke-linecap="round"/>
-<path d="M250 92 C320 70 395 90 430 150 C455 195 452 245 440 286" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/>
-<circle cx="250" cy="92" r="8" fill="var(--ink)"/>
-<circle cx="330" cy="200" r="10" fill="none" stroke="var(--accent)" stroke-width="3"/>
-<g font-size="15" fill="var(--muted)" font-family="Inter,system-ui,sans-serif">
-<text x="98" y="160">bubble</text><text x="430" y="120">dew</text><text x="262" y="78">critical point</text>
-<text x="346" y="206">this flash</text><text x="480" y="300" text-anchor="end">T</text><text x="34" y="34">P</text></g></svg></div></div>
+<figure class="envbox"><svg class="env" viewBox="0 0 520 330" role="img" aria-label="Phase envelope of the demo natural gas as the app calculates it: bubble line, dew line, critical point at 71.4 °C and 145.3 bar, vapor-fraction lines">
+<g stroke="var(--grid)" stroke-width="1"><line x1="62" y1="278" x2="500" y2="278"/><line x1="62" y1="22" x2="62" y2="278"/><line x1="62" y1="198.0" x2="500" y2="198.0" stroke-dasharray="2 5"/><line x1="62" y1="118.0" x2="500" y2="118.0" stroke-dasharray="2 5"/><line x1="62" y1="38.0" x2="500" y2="38.0" stroke-dasharray="2 5"/></g>
+<g fill="none" stroke-width="1.3" stroke="var(--q)"><path d="M72.7 268.2 L74.5 267.7 L78.7 266.5 L81.4 265.7 L83.1 265.1 L84.2 264.8 L84.8 264.5 L85.3 264.4 L85.5 264.3 L85.7 264.2 L85.8 264.2 L86.1 264.1 L86.5 263.9 L87.2 263.7 L88.3 263.3 L90.1 262.7 L93.0 261.6 L97.7 259.7 L104.5 256.8 L111.7 253.4 L119.3 249.4 L127.3 244.9 L135.8 239.6 L144.9 233.4 L154.3 226.5 L164.1 218.8 L174.1 210.2 L184.5 200.8 L194.8 191.1 L204.8 181.2 L214.5 171.4 L224.0 161.6 L233.5 151.6 L242.7 141.9 L251.7 132.5 L260.6 123.3 L269.4 114.5 L277.7 106.2 L281.3 102.8 L282.7 101.4 L285.1 99.1 L288.9 95.6 L295.2 89.8 L302.5 83.4 L309.3 77.7 L315.6 72.7 L321.5 68.3 L326.9 64.4 L331.8 61.2 L336.7 58.2 L341.6 55.4 L346.6 52.8 L351.6 50.6 L356.6 48.6 L361.5 47.1 L366.4 46.0 L370.1 45.5 L372.5 45.4 L374.0 45.3 L375.1 45.3 L375.8 45.4 L376.2 45.4 L376.5 45.4 L376.7 45.4 L377.1 45.4"/><path d="M72.7 271.6 L73.2 271.5 L78.9 270.5 L84.8 269.2 L91.0 267.8 L96.0 266.6 L99.2 265.7 L101.3 265.1 L102.6 264.8 L103.4 264.5 L103.9 264.4 L104.2 264.3 L104.4 264.2 L104.6 264.2 L105.0 264.1 L105.5 263.9 L106.3 263.7 L107.6 263.3 L109.8 262.6 L113.3 261.5 L119.1 259.5 L127.1 256.5 L135.5 253.0 L144.4 249.0 L153.8 244.3 L163.5 239.0 L173.5 233.1 L183.8 226.4 L194.5 219.0 L205.5 210.8 L216.8 201.7 L228.3 191.9 L239.4 181.9 L244.6 177.0 L253.3 168.6 L263.8 158.2 L273.8 148.0 L283.4 137.8 L292.6 127.9 L301.2 118.5 L309.2 109.7 L316.7 101.5 L323.5 93.9 L329.7 87.1 L335.4 80.9 L340.4 75.5 L344.9 70.8 L349.0 66.6 L352.5 63.1 L355.9 59.8 L359.2 56.7 L362.4 53.9 L365.4 51.5 L368.2 49.4 L370.8 47.7 L373.1 46.4 L374.6 45.8 L375.5 45.6 L376.1 45.5 L376.4 45.4 L376.7 45.4 L376.8 45.4 L376.9 45.4 L377.0 45.4 L377.1 45.4"/><path d="M86.3 276.4 L87.4 276.3 L91.7 276.1 L96.2 275.8 L100.8 275.4 L105.6 275.0 L110.6 274.5 L115.8 273.9 L121.3 273.2 L126.9 272.5 L132.8 271.6 L139.0 270.5 L145.4 269.3 L152.1 267.9 L157.6 266.6 L161.2 265.7 L163.5 265.1 L164.9 264.7 L165.8 264.5 L166.3 264.3 L166.7 264.2 L167.0 264.1 L167.6 264.0 L168.5 263.7 L170.0 263.3 L172.3 262.6 L176.2 261.5 L182.4 259.4 L190.8 256.4 L199.5 252.9 L208.7 248.9 L218.3 244.2 L228.3 238.8 L238.9 232.5 L249.9 225.2 L261.5 216.8 L273.7 207.0 L286.3 195.6 L298.9 183.2 L310.3 170.8 L320.9 158.3 L330.4 146.1 L338.9 134.4 L346.3 123.4 L352.8 113.3 L358.3 104.0 L363.0 95.6 L366.9 88.1 L370.1 81.5 L372.7 75.7 L374.8 70.8 L376.5 66.5 L377.9 62.4 L379.0 58.7 L379.8 55.3 L380.2 52.4 L380.3 49.9 L380.0 48.0 L379.3 46.6 L378.7 46.0 L378.3 45.7 L377.9 45.6 L377.7 45.5 L377.5 45.5 L377.4 45.5 L377.3 45.5 L377.2 45.5 L377.1 45.4"/><path d="M182.0 276.4 L184.9 276.2 L189.6 276.0 L194.4 275.6 L199.4 275.2 L204.5 274.8 L209.8 274.3 L215.3 273.7 L221.0 272.9 L226.8 272.1 L232.9 271.2 L239.1 270.1 L245.6 268.8 L252.3 267.2 L256.9 266.1 L259.9 265.3 L261.7 264.8 L262.9 264.5 L263.6 264.2 L264.3 264.0 L265.5 263.7 L267.4 263.1 L270.4 262.2 L275.3 260.5 L282.8 257.7 L290.6 254.5 L298.5 250.7 L306.8 246.4 L315.2 241.4 L323.9 235.6 L332.8 228.8 L341.8 221.0 L351.0 212.0 L360.2 201.6 L369.4 189.6 L378.5 175.8 L386.9 160.4 L393.5 145.7 L394.9 142.1 L396.0 139.3 L397.6 134.6 L399.9 127.2 L402.9 115.2 L404.9 104.4 L405.8 94.9 L405.9 86.7 L405.5 79.6 L404.5 73.6 L403.1 68.0 L401.2 62.9 L398.7 58.4 L395.9 54.6 L392.6 51.4 L388.9 48.9 L385.2 47.2 L382.6 46.4 L380.8 46.0 L379.6 45.7 L378.8 45.6 L378.2 45.6 L377.9 45.5 L377.6 45.5 L377.4 45.5 L377.1 45.4"/></g>
+<path d="M377.1 45.4 L370.8 45.2 L363.4 45.4 L356.2 46.2 L349.1 47.5 L342.2 49.2 L335.5 51.3 L329.0 53.8 L322.6 56.6 L316.5 59.6 L310.6 62.8 L304.9 66.2 L298.9 70.0 L292.5 74.4 L285.9 79.3 L279.0 84.7 L271.9 90.7 L264.6 97.2 L257.1 104.2 L249.4 111.6 L241.8 119.4 L234.1 127.5 L226.3 135.9 L218.6 144.4 L211.3 152.5 L204.5 160.1 L198.2 167.2 L192.3 173.8 L186.7 179.9 L181.4 185.7 L176.3 191.1 L171.4 196.2 L166.7 201.0 L162.1 205.6 L157.6 209.9 L153.2 214.0 L148.9 217.8 L144.7 221.5 L140.6 224.9 L136.6 228.2 L132.6 231.3 L128.7 234.2 L124.9 237.0 L121.2 239.6 L117.4 242.1 L113.8 244.4 L110.2 246.6 L106.7 248.6 L103.2 250.6 L99.8 252.4 L96.4 254.1 L93.1 255.7 L89.9 257.2 L86.7 258.6 L83.6 259.9 L80.5 261.1 L77.5 262.2 L74.5 263.3 L71.6 264.2" fill="none" stroke="#3E8EF7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M346.0 276.4 L346.6 276.4 L347.6 276.3 L349.1 276.2 L351.6 276.1 L355.6 275.8 L360.3 275.4 L365.1 275.0 L370.0 274.6 L375.0 274.0 L380.0 273.4 L385.2 272.6 L390.4 271.7 L395.8 270.7 L401.2 269.6 L406.6 268.2 L412.2 266.6 L417.7 264.8 L423.4 262.6 L429.0 260.2 L434.6 257.3 L440.1 254.0 L445.6 250.1 L450.9 245.6 L456.1 240.4 L461.0 234.4 L465.5 227.4 L469.6 219.2 L473.0 209.9 L475.6 199.0 L477.1 186.4 L477.3 172.0 L475.6 156.2 L472.2 140.2 L466.7 123.4 L459.8 107.9 L452.6 95.5 L445.6 85.6 L438.2 76.8 L430.6 69.3 L422.8 63.0 L414.9 57.7 L407.0 53.5 L399.1 50.2 L391.3 47.8 L383.5 46.2 L377.1 45.4" fill="none" stroke="#E5484D" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="377.1" cy="45.4" r="6" fill="var(--ink)"/>
+<circle cx="307.4" cy="198.0" r="7" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+<g font-size="11" fill="var(--q)" font-family="Inter,system-ui,sans-serif"><text x="207.8" y="178.2">0.2</text><text x="242.4" y="178.9">0.4</text><text x="301.9" y="180.2">0.6</text><text x="381.5" y="172.8">0.8</text></g>
+<g font-size="12" fill="var(--muted)" font-family="Inter,system-ui,sans-serif"><text x="108.9" y="296" text-anchor="middle">-100</text><text x="187.1" y="296" text-anchor="middle">-50</text><text x="265.4" y="296" text-anchor="middle">0</text><text x="343.6" y="296" text-anchor="middle">50</text><text x="421.8" y="296" text-anchor="middle">100</text><text x="500.0" y="296" text-anchor="middle">150</text><text x="54" y="282.0" text-anchor="end">0</text><text x="54" y="202.0" text-anchor="end">50</text><text x="54" y="122.0" text-anchor="end">100</text><text x="54" y="42.0" text-anchor="end">150</text>
+<text x="281" y="318" text-anchor="middle">Temperature, °C</text>
+<text x="16" y="150" text-anchor="middle" transform="rotate(-90 16 150)">Pressure, bar</text></g>
+<g font-size="14" fill="var(--muted)" font-family="Inter,system-ui,sans-serif">
+<text x="148.0" y="150.0">bubble</text><text x="449.9" y="94.0">dew</text>
+<text x="367.1" y="35.4" text-anchor="end">critical point</text>
+<text x="319.4" y="203.0">this flash</text></g></svg><figcaption>Natural gas (demo), PR78 + E-PPR78, as the app calculates it: critical point 71.4 °C, 145.3 bar; vapor-fraction lines 0.2–0.8.</figcaption></figure></div>
 </header>
-<nav aria-label="Contents"><div class="scroll"><a href="#make-your-first-flash">Make your first flash</a><a href="#entering-a-fluid">Entering a fluid</a><a href="#flash-types">Flash types</a><a href="#flow-assurance">Flow assurance</a><a href="#reading-the-results">Reading the results</a><a href="#phase-envelopes">Phase envelopes</a><a href="#pvt-experiments-and-regression">PVT experiments and regression</a><a href="#fluid-tables-for-olga">Fluid tables for OLGA</a><a href="#fluid-tables-for-pipesim">Fluid tables for PIPESIM</a><a href="#black-oil-tables-for-reservoir-simulators">Black-oil tables for reservoir simulators</a><a href="#history-and-saving">History and saving</a><a href="#support">Support</a><a href="#methods-and-references">Methods and references</a><a href="#validation">Validation</a><a href="#limits">Limits</a><a href="#whats-new">What&#x27;s new</a><a class="pdf" href="FlashApp-User-Guide.pdf" download>Download PDF</a></div></nav>
+<nav aria-label="Contents"><div class="scroll"><a href="#make-your-first-flash">Make your first flash</a><a href="#entering-a-fluid">Entering a fluid</a><a href="#flash-types">Flash types</a><a href="#flow-assurance">Flow assurance</a><a href="#reading-the-results">Reading the results</a><a href="#phase-envelopes">Phase envelopes</a><a href="#pvt-experiments-and-regression">PVT experiments and regression</a><a href="#fluid-tables-for-olga">Fluid tables for OLGA</a><a href="#fluid-tables-for-pipesim">Fluid tables for PIPESIM</a><a href="#black-oil-tables-for-reservoir-simulators">Black-oil tables for reservoir simulators</a><a href="#worked-examples">Worked examples</a><a href="#history-and-saving">History and saving</a><a href="#support">Support</a><a href="#methods-and-references">Methods and references</a><a href="#validation">Validation</a><a href="#limits">Limits</a><a href="#whats-new">What&#x27;s new</a><a class="pdf" href="FlashApp-User-Guide.pdf" download>Download PDF</a></div></nav>
 <main class="band" id="top">
 <p>Flash is a multiphase flash and PVT calculator for oil and gas fluids. It runs entirely on the phone: you enter a
 fluid and conditions, and it gives you the phases, their compositions and properties, phase envelopes, PVT
@@ -871,6 +872,249 @@ warning: if the total compressibility of the oil table has the wrong sign betwee
 and the page says where (try finer depletion steps, or PVTG). Then <strong>Share…</strong> or <strong>Save…</strong> the .inc or CSV file. The
 file's first lines say which RUNSPEC keywords it needs (DISGAS, and VAPOIL with PVTG).</p>
 <p>The method is in docs/BLACK_OIL_TABLES.md.</p>
+<h2 id="worked-examples">Worked examples</h2>
+<p>Each example starts from one of the <strong>Example fluids ▾</strong> on the Input page, so you can follow it on your phone and
+compare. The numbers are the app's own (Peng–Robinson 1978 with E-PPR78 unless said otherwise); an automatic test
+reruns every example on each build, so they stay true. Where an example changes a composition, replace the components
+on the Input page with the ones given (delete the others).</p>
+<h3 id="example-1-a-fluid-from-black-oil-data">Example 1: a fluid from black-oil data</h3>
+<p>A black-oil report gives: stock-tank oil 35 °API, gas gravity 0.75, GOR 150 Sm³/Sm³ through one separator at 40 bar
+and 35 °C, reservoir temperature 90 °C; no bubble point.</p>
+<ol>
+<li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong> (for its models: PR78, Pedersen C7+), then tap
+   <strong>From black-oil data…</strong>.</li>
+<li>Enter API <code>35</code>, gas gravity <code>0.75</code>, GOR <code>150</code>, reservoir temperature <code>90</code>, separator stages <code>40 35</code>. Tap
+   <strong>Convert</strong>.</li>
+<li>The table shows the data matched (API 35.0, gas gravity 0.750, GOR 150.0) and what the fluid gives for the data
+   you left out: <strong>bubble point 230.3 bar</strong> and <strong>Bo 1.448 m³/Sm³</strong> at 90 °C.</li>
+<li>Tap <strong>Use this fluid</strong>. The Input page now holds C1 48.38, C2 5.052, C3 5.692, iC4 0.934, nC4 3.191, iC5 1.162,
+   nC5 1.862, nC6 2.691 mol % and a C7+ of 31.04 mol %, M 244.3 g/mol, density 0.8706 g/cm³ (the C7+ molar mass is
+   Cragoe's from the API, as no bubble point was given).</li>
+<li>Check: flash type <strong>Bubble P</strong> at 90 °C gives 230.27 bar. Had the report given a bubble point, the app would have
+   adjusted the C7+ molar mass to it.</li>
+</ol>
+<h3 id="example-2-hydrate-formation">Example 2: hydrate formation</h3>
+<ol>
+<li>Choose <strong>Gas condensate + water + MEG (CPA)</strong>: a gas condensate with 3.96 mol % water and 0.99 mol % MEG, at 4 °C
+   and 50.66 bar.</li>
+<li><strong>PT flash</strong> (Calculate as it is): three phases, and a hydrate check in the results: no hydrate here; it would form
+   below <strong>−2.09 °C</strong> at this pressure (subcooling −6.1 K), as structure II (structure I below −11.3 °C); ice below
+   −31.2 °C. The cage occupancies show propane and the butanes filling the large cages of structure II.</li>
+<li>Flash type <strong>Hydrate T</strong> at 50.66 bar gives the same −2.09 °C; <strong>Hydrate P</strong> at 4 °C gives <strong>214.2 bar</strong> (structure
+   I above 559 bar).</li>
+<li>Effect of the inhibitor and salt: delete MEG from the composition and <strong>Hydrate T</strong> gives <strong>16.51 °C</strong>: the 1 mol %
+   MEG lowers the hydrate temperature by 18.6 K. With MEG back and a salinity of <code>1</code> mol/kg NaCl (Water and salt card),
+   it is −4.23 °C.</li>
+<li>On the Envelope tab the P–T diagram has the green hydrate line.</li>
+</ol>
+<h3 id="example-3-hydrate-inhibitor-dose">Example 3: hydrate inhibitor dose</h3>
+<p>How much MEG keeps methane hydrate away at 100 bar and 5 °C, for 100 m³/d of produced water?</p>
+<ol>
+<li>Choose <strong>Gas condensate + water + MEG (CPA)</strong> (CPA is needed for hydrates), and replace the composition with
+   H2O 50 and C1 50 mol %.</li>
+<li>Flash type <strong>Inhibitor</strong>; pressure <code>100</code> bar, temperature <code>5</code> °C, water rate <code>100</code> m³/d. In the folded Inhibitor
+   card choose <strong>MEG</strong>; salinity 0.</li>
+<li><strong>Calculate</strong>. Results:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hydrate T, no inhibitor</td>
+<td>12.80 °C</td>
+</tr>
+<tr>
+<td>Dose per kg of water</td>
+<td>0.3174 kg</td>
+</tr>
+<tr>
+<td>MEG in the water</td>
+<td>24.10 wt%</td>
+</tr>
+<tr>
+<td>Lost to gas and oil</td>
+<td>5.4 × 10⁻⁵ %</td>
+</tr>
+<tr>
+<td>Injection rate (pure MEG)</td>
+<td>31 741 kg/d</td>
+</tr>
+<tr>
+<td>Structure</td>
+<td>I (structure II below −6.8 °C)</td>
+</tr>
+<tr>
+<td>Ice forms below</td>
+<td>−12.26 °C</td>
+</tr>
+</tbody>
+</table></div>
+<p>Without inhibitor hydrate would form below 12.8 °C, so the line at 5 °C needs about a quarter MEG in its water; the MEG
+lost to the methane is negligible. MEG is added to the fluid by the app if it is not in the composition.</p>
+<h3 id="example-4-water-content-of-a-gas">Example 4: water content of a gas</h3>
+<p>How much water can methane hold at 70 bar, above and below its hydrate temperature?</p>
+<ol>
+<li>Choose <strong>Gas condensate + water + MEG (CPA)</strong> and replace the composition with C1 100.</li>
+<li>Flash type <strong>Water content</strong>, pressure <code>70</code> bar; calculate at 20, 5 and −5 °C.</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Temperature</th>
+<th>In equilibrium with</th>
+<th>ppm (mol)</th>
+<th>mg/Sm³</th>
+<th>lb/MMscf</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 °C</td>
+<td>liquid water</td>
+<td>447.6</td>
+<td>341.0</td>
+<td>21.25</td>
+</tr>
+<tr>
+<td>5 °C</td>
+<td>hydrate I</td>
+<td>165.1</td>
+<td>125.8</td>
+<td>7.838</td>
+</tr>
+<tr>
+<td>−5 °C</td>
+<td>hydrate I</td>
+<td>72.55</td>
+<td>55.28</td>
+<td>3.444</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 5 and −5 °C the water-saturated gas is in equilibrium with hydrate, not with (metastable) liquid water, and holds
+less water: that is the figure a dehydration specification needs.</p>
+<h3 id="example-5-wax">Example 5: wax</h3>
+<ol>
+<li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong>; flash type <strong>Wax</strong>; pressure <code>100</code> bar, temperature <code>0</code> °C,
+   shear rate <code>30</code> 1/s. Model: Rønningsen et al. (1997), the default.</li>
+<li><strong>Calculate</strong>. Wax appears below <strong>8.79 °C</strong> at 100 bar. At 0 °C: 0.424 wt% wax (0.0967 mol%), molar mass 337.5
+   g/mol, 0.33 vol% of oil + wax; oil viscosity 0.834 cP without wax and <strong>0.986 cP</strong> with the wax suspended at 30 1/s.</li>
+<li>The Envelope tab's P–T diagram now has the brown wax line.</li>
+</ol>
+<h3 id="example-6-scale-in-a-mixed-water">Example 6: scale in a mixed water</h3>
+<p>The formation water and the seawater of Oddo and Tomson (1994), mixed 50/50, with a gas holding CO2, at 100 °C and
+300 bar.</p>
+<ol>
+<li>Choose <strong>Natural gas (demo)</strong> (PR78) and replace the composition with C1 80, CO2 5, H2O 15 mol %.</li>
+<li>Flash type <strong>Scale</strong>; pressure <code>300</code> bar, temperature <code>100</code> °C.</li>
+<li>In the folded <strong>Water and salt</strong> card enter the two analyses (mg/L; empty fields are zero), switch on <strong>Mix with a
+   second water</strong> and set <strong>Water 1 in the mix</strong> to 50 vol %:</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Ion</th>
+<th>Na</th>
+<th>K</th>
+<th>Mg</th>
+<th>Ca</th>
+<th>Sr</th>
+<th>Ba</th>
+<th>Fe</th>
+<th>Cl</th>
+<th>SO4</th>
+<th>HCO3</th>
+<th>CO3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Water 1 (formation)</td>
+<td>8440</td>
+<td>159</td>
+<td>25</td>
+<td>150</td>
+<td>44</td>
+<td>20</td>
+<td></td>
+<td>12555</td>
+<td>14</td>
+<td>1418</td>
+<td></td>
+</tr>
+<tr>
+<td>Water 2 (seawater)</td>
+<td>10680</td>
+<td>396</td>
+<td>1279</td>
+<td>409</td>
+<td>7.9</td>
+<td>0.022</td>
+<td></td>
+<td>19193</td>
+<td>2689</td>
+<td>141</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li><strong>Calculate</strong>. Barite is the problem: SI 1.16 (Oddo–Tomson) and 1.64 (Pitzer), with <strong>16.6 mg/L</strong> of barite to
+   precipitate. Calcite is undersaturated (SI −1.09 and −0.83) because the gas's CO2 (fugacity 11.9 bar) keeps the pH
+   at 5.0 (Oddo–Tomson) or 5.2 (Pitzer); gypsum, anhydrite, celestite and halite are undersaturated too. The mixing
+   chart shows each mineral's SI over the whole range, from all formation water to all seawater.</li>
+</ol>
+<h3 id="example-7-asphaltene-onsets">Example 7: asphaltene onsets</h3>
+<p>The oil of Jamaluddin et al. (2002), a published asphaltene case (Pedersen et al. 2024, Chapter 12), at 83.2 °C.</p>
+<ol>
+<li>Start from any example fluid, set the Models card to <strong>SRK</strong>, and enter the composition N2 0.49, CO2 11.37, H2S 3.22, C1 27.36, C2 9.41, C3 6.70,
+   iC4 0.81, nC4 3.17, iC5 1.22, nC5 1.98, nC6 2.49 mol %, and a C7+ of 31.79 mol %, M 248.3 g/mol, density
+   0.877 g/cm³.</li>
+<li>Flash type <strong>Asphaltene</strong>; pressure <code>400</code> bar, temperature <code>83.2</code> °C. In the folded Asphaltene options card enter
+   the SARA analysis 50 / 30 / 15 / 2 wt% (saturates, aromatics, resins, asphaltenes).</li>
+<li><strong>Calculate</strong>. At 400 bar no asphaltene precipitates; the <strong>upper onset is 213.9 bar</strong>, the bubble point 170.4 bar
+   and the <strong>lower onset 149.4 bar</strong>. Screening says no problems (de Boer) and stable (stability index: S/A 1.67, A/R
+   0.133). The P–T diagram gets the two olive onset lines.</li>
+<li>At <code>190</code> bar (between the upper onset and the bubble point) asphaltene precipitates: 0.171 wt% of the fluid,
+   9.1 % of its asphaltene.</li>
+<li>The measured upper onset of this oil is 372.3 bar at 83.2 °C. Enter it in the Asphaltene options card as the
+   measured onset: the asphaltene Tc is fitted (1125 → <strong>1169 °C</strong>), the upper onset becomes 372.3 bar and the lower
+   onset 93.4 bar.</li>
+</ol>
+<h3 id="example-8-pvt-experiments-and-regression">Example 8: PVT experiments and regression</h3>
+<ol>
+<li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong> and open ⋮ <strong>PVT experiments</strong>.</li>
+<li><strong>CME</strong> at 82.2 °C, pressures <code>350 300 250 200 150 100</code>: bubble point <strong>262.75 bar</strong>; V/Vsat 0.978, 0.990,
+   1.017, 1.117, 1.314, 1.776.</li>
+<li><strong>DL</strong> at 82.2 °C, pressures <code>250 200 150 100 50 1.01325</code>: Bo 1.757, 1.598, 1.469, 1.359, 1.257, 1.035 and Rs
+   250.3, 189.9, 140.5, 98.3, 60.5, 0 Sm³/Sm³; stock-tank oil 0.890 g/cm³.</li>
+<li><strong>Separator test</strong> at 82.2 °C with stages <code>50 40</code> and <code>5 25</code>: Bo at saturation <strong>1.612</strong>, total GOR <strong>216.6
+   Sm³/Sm³</strong>, stock-tank oil 0.867 g/cm³.</li>
+<li>Regression, with illustrative measurements (made up for this example): on the CME, a measured saturation pressure
+   of <code>252</code> bar and the rows <code>300 0.988</code> and <code>200 1.090</code>; <strong>Use in regression</strong> on. Open <strong>Regression to PVT data</strong>,
+   choose only <strong>c2 (Tc)</strong> and run it: the objective falls from 0.0024 to 0.00019 in 5 iterations, c2 goes from 97.36
+   to −234.8 (the largest C7+ Tc change is 14.8 %, within the ±20 % limit). <strong>Apply to the fluid</strong>: the CME now gives
+   a bubble point of 251.1 bar. Tuning more parameters than the data can support (here one saturation pressure and two
+   volumes) brings a warning.</li>
+</ol>
+<h3 id="example-9-fluid-tables-for-olga-pipesim-and-a-reservoir-simulator">Example 9: fluid tables for OLGA, PIPESIM and a reservoir simulator</h3>
+<ol>
+<li><strong>OLGA</strong>: choose <strong>Natural gas (demo)</strong>, open ⋮ Export fluid tables › <strong>OLGA (.tab)</strong> and keep the default grid
+   (1.01325–301 bar, −10 to 190 °C, 21 × 21 points). <strong>Make table</strong> takes about a second on a PC (longer on a phone):
+   a two-phase table with bubble points on 9 of the 21 isotherms. <strong>Share…</strong> or <strong>Save…</strong> the .tab file.</li>
+<li><strong>PIPESIM</strong>: same fluid and grid, ⋮ <strong>PIPESIM (.pvt)</strong>: of the 441 points, 124 are two-phase (vapor/liquid1), 210
+   single-phase gas and 107 single-phase liquid ("ambiguous": their values fill both column sets).</li>
+<li><strong>Black-oil tables</strong>: choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong> (82.2 °C), open ⋮ <strong>Black-oil tables
+   (ECLIPSE)</strong>, enter separator stages <code>50 40; 5 25</code> and leave the rest empty. <strong>Make tables</strong>: bubble point 262.75
+   bar, GOR through the separators 216.6 Sm³/Sm³, stock-tank oil 867.3 kg/m³, gas 0.898 kg/m³; 16 PVTO Rs nodes
+   and a 22-row PVDG. At the bubble point Bo is 1.612 and Rs 216.6 — the separator test's of Example 8. The preview
+   table runs down to 1 atm (Bo 1.035, μo 2.24 cP).</li>
+</ol>
 <h2 id="history-and-saving">History and saving</h2>
 <ul>
 <li><strong>Saving.</strong> Everything on the Input page, your PVT experiments and measurements, and an applied regression are saved
@@ -1104,6 +1348,13 @@ P.L. Moses, J. Pet. Technol. 38 (1986) 715 (laboratory convention, option). Keyw
   point the three-phase flash may not converge, so the lines' ends there are less certain.</li>
 </ul>
 <h2 id="whats-new">What's new</h2>
+<p><strong>11 December 2026</strong></p>
+<ul>
+<li><strong>Worked examples</strong> chapter: nine step-by-step examples with the app's numbers.</li>
+<li>Keyboard: number fields have a Done key that closes the keyboard; pages move above the keyboard; the black-oil
+  table page's separator stages and pressures are one-line fields.</li>
+<li>Flash-type menu fits without scrolling again.</li>
+</ul>
 <p><strong>10 December 2026</strong></p>
 <ul>
 <li><strong>Black-oil tables</strong> for ECLIPSE and similar simulators (PVTO, PVDG or PVTG, PVTW, DENSITY; METRIC or FIELD), from
