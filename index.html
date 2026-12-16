@@ -42,6 +42,8 @@ p,li{max-width:70ch}
 a{color:var(--accent)}
 code{font:14px/1.4 ui-monospace,Menlo,monospace;background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .scroll{overflow-x:auto}
+pre{background:var(--panel);padding:10px 12px;border-radius:8px;margin:10px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+pre code{background:none;padding:0;font-size:13.5px;line-height:1.45}
 table{border-collapse:collapse;width:100%;margin:12px 0 18px;font-size:15px}
 th{text-align:left;font:600 14px/1.3 Montserrat,sans-serif;color:var(--muted);border-bottom:2px solid var(--line);padding:8px 10px 8px 0}
 td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:top}
@@ -102,7 +104,7 @@ With the methods behind the numbers and how they have been checked.</p>
 </header>
 <nav aria-label="Contents"><div class="scroll"><a href="#contents">Contents</a><a href="#make-your-first-flash">Make your first flash</a><a href="#entering-a-fluid">Entering a fluid</a><a href="#flash-types">Flash types</a><a href="#flow-assurance">Flow assurance</a><a href="#reading-the-results">Reading the results</a><a href="#phase-envelopes">Phase envelopes</a><a href="#pvt-experiments-and-regression">PVT experiments and regression</a><a href="#fluid-tables-for-olga">Fluid tables for OLGA</a><a href="#fluid-tables-for-pipesim">Fluid tables for PIPESIM</a><a href="#black-oil-tables-for-reservoir-simulators">Black-oil tables for reservoir simulators</a><a href="#python">Python</a><a href="#worked-examples">Worked examples</a><a href="#history-and-saving">History and saving</a><a href="#support">Support</a><a href="#methods-and-references">Methods and references</a><a href="#validation">Validation</a><a href="#limits">Limits</a><a href="#whats-new">What&#x27;s new</a><a class="pdf" href="FlashApp-User-Guide.pdf" download>Download PDF</a><a href="https://github.com/microferrad/flashapp/releases/download/latest-build/FlashApp.apk">Get the latest app</a></div></nav>
 <main class="band" id="top">
-<section class="contents" id="contents"><h2 class="ctitle">Contents</h2><ul class="toc"><li class="l2"><a href="#make-your-first-flash"><span class="t">Make your first flash</span><span class="pg"></span></a></li><li class="l2"><a href="#entering-a-fluid"><span class="t">Entering a fluid</span><span class="pg"></span></a><ul><li class="l3"><a href="#components"><span class="t">Components</span><span class="pg"></span></a></li><li class="l3"><a href="#the-heavy-end-c7"><span class="t">The heavy end (C7+)</span><span class="pg"></span></a></li><li class="l3"><a href="#the-heavy-end-as-a-distillation-curve"><span class="t">The heavy end as a distillation curve</span><span class="pg"></span></a></li><li class="l3"><a href="#from-black-oil-data"><span class="t">From black-oil data</span><span class="pg"></span></a></li><li class="l3"><a href="#characterisation-choices"><span class="t">Characterisation choices</span><span class="pg"></span></a></li><li class="l3"><a href="#models"><span class="t">Models</span><span class="pg"></span></a></li><li class="l3"><a href="#water-and-salinity"><span class="t">Water and salinity</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#flash-types"><span class="t">Flash types</span><span class="pg"></span></a></li><li class="l2"><a href="#flow-assurance"><span class="t">Flow assurance</span><span class="pg"></span></a><ul><li class="l3"><a href="#hydrate-inhibitor"><span class="t">Hydrate inhibitor</span><span class="pg"></span></a></li><li class="l3"><a href="#water-content-of-a-gas"><span class="t">Water content of a gas</span><span class="pg"></span></a></li><li class="l3"><a href="#wax"><span class="t">Wax</span><span class="pg"></span></a></li><li class="l3"><a href="#scale"><span class="t">Scale</span><span class="pg"></span></a></li><li class="l3"><a href="#asphaltenes"><span class="t">Asphaltenes</span><span class="pg"></span></a></li><li class="l3"><a href="#mercury"><span class="t">Mercury</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#reading-the-results"><span class="t">Reading the results</span><span class="pg"></span></a><ul><li class="l3"><a href="#phases-and-their-names"><span class="t">Phases and their names</span><span class="pg"></span></a></li><li class="l3"><a href="#copying-the-results"><span class="t">Copying the results</span><span class="pg"></span></a></li><li class="l3"><a href="#whole-fluid"><span class="t">Whole fluid</span><span class="pg"></span></a></li><li class="l3"><a href="#phase-properties"><span class="t">Phase properties</span><span class="pg"></span></a></li><li class="l3"><a href="#notes"><span class="t">Notes</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#phase-envelopes"><span class="t">Phase envelopes</span><span class="pg"></span></a><ul><li class="l3"><a href="#fluids-without-water"><span class="t">Fluids without water</span><span class="pg"></span></a></li><li class="l3"><a href="#fluids-with-water"><span class="t">Fluids with water</span><span class="pg"></span></a></li><li class="l3"><a href="#flow-assurance-lines"><span class="t">Flow-assurance lines</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#pvt-experiments-and-regression"><span class="t">PVT experiments and regression</span><span class="pg"></span></a><ul><li class="l3"><a href="#pvt-experiments"><span class="t">PVT experiments</span><span class="pg"></span></a></li><li class="l3"><a href="#regression-to-pvt-data"><span class="t">Regression to PVT data</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#fluid-tables-for-olga"><span class="t">Fluid tables for OLGA</span><span class="pg"></span></a></li><li class="l2"><a href="#fluid-tables-for-pipesim"><span class="t">Fluid tables for PIPESIM</span><span class="pg"></span></a></li><li class="l2"><a href="#black-oil-tables-for-reservoir-simulators"><span class="t">Black-oil tables for reservoir simulators</span><span class="pg"></span></a></li><li class="l2"><a href="#python"><span class="t">Python</span><span class="pg"></span></a></li><li class="l2"><a href="#worked-examples"><span class="t">Worked examples</span><span class="pg"></span></a><ul><li class="l3"><a href="#example-1-a-fluid-from-black-oil-data"><span class="t">Example 1: a fluid from black-oil data</span><span class="pg"></span></a></li><li class="l3"><a href="#example-2-hydrate-formation"><span class="t">Example 2: hydrate formation</span><span class="pg"></span></a></li><li class="l3"><a href="#example-3-hydrate-inhibitor-dose"><span class="t">Example 3: hydrate inhibitor dose</span><span class="pg"></span></a></li><li class="l3"><a href="#example-4-water-content-of-a-gas"><span class="t">Example 4: water content of a gas</span><span class="pg"></span></a></li><li class="l3"><a href="#example-5-wax"><span class="t">Example 5: wax</span><span class="pg"></span></a></li><li class="l3"><a href="#example-6-scale-in-a-mixed-water"><span class="t">Example 6: scale in a mixed water</span><span class="pg"></span></a></li><li class="l3"><a href="#example-7-asphaltene-onsets"><span class="t">Example 7: asphaltene onsets</span><span class="pg"></span></a></li><li class="l3"><a href="#example-8-pvt-experiments-and-regression"><span class="t">Example 8: PVT experiments and regression</span><span class="pg"></span></a></li><li class="l3"><a href="#example-9-fluid-tables-for-olga-pipesim-and-a-reservoir-simulator"><span class="t">Example 9: fluid tables for OLGA, PIPESIM and a reservoir simulator</span><span class="pg"></span></a></li><li class="l3"><a href="#example-10-mercury-in-a-gas-and-its-condensate"><span class="t">Example 10: mercury in a gas and its condensate</span><span class="pg"></span></a></li><li class="l3"><a href="#example-11-pc-saft-for-a-reservoir-oil"><span class="t">Example 11: PC-SAFT for a reservoir oil</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#history-and-saving"><span class="t">History and saving</span><span class="pg"></span></a></li><li class="l2"><a href="#support"><span class="t">Support</span><span class="pg"></span></a></li><li class="l2"><a href="#methods-and-references"><span class="t">Methods and references</span><span class="pg"></span></a><ul><li class="l3"><a href="#equations-of-state"><span class="t">Equations of state</span><span class="pg"></span></a></li><li class="l3"><a href="#phase-equilibrium"><span class="t">Phase equilibrium</span><span class="pg"></span></a></li><li class="l3"><a href="#water-model"><span class="t">Water model</span><span class="pg"></span></a></li><li class="l3"><a href="#cpa-and-hydrates"><span class="t">CPA and hydrates</span><span class="pg"></span></a></li><li class="l3"><a href="#flow-assurance_1"><span class="t">Flow assurance</span><span class="pg"></span></a></li><li class="l3"><a href="#black-oil-tables"><span class="t">Black-oil tables</span><span class="pg"></span></a></li><li class="l3"><a href="#transport-properties"><span class="t">Transport properties</span><span class="pg"></span></a></li><li class="l3"><a href="#characterisation"><span class="t">Characterisation</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#validation"><span class="t">Validation</span><span class="pg"></span></a></li><li class="l2"><a href="#limits"><span class="t">Limits</span><span class="pg"></span></a></li><li class="l2"><a href="#whats-new"><span class="t">What&#x27;s new</span><span class="pg"></span></a></li></ul></section>
+<section class="contents" id="contents"><h2 class="ctitle">Contents</h2><ul class="toc"><li class="l2"><a href="#make-your-first-flash"><span class="t">Make your first flash</span><span class="pg"></span></a></li><li class="l2"><a href="#entering-a-fluid"><span class="t">Entering a fluid</span><span class="pg"></span></a><ul><li class="l3"><a href="#components"><span class="t">Components</span><span class="pg"></span></a></li><li class="l3"><a href="#the-heavy-end-c7"><span class="t">The heavy end (C7+)</span><span class="pg"></span></a></li><li class="l3"><a href="#the-heavy-end-as-a-distillation-curve"><span class="t">The heavy end as a distillation curve</span><span class="pg"></span></a></li><li class="l3"><a href="#from-black-oil-data"><span class="t">From black-oil data</span><span class="pg"></span></a></li><li class="l3"><a href="#characterisation-choices"><span class="t">Characterisation choices</span><span class="pg"></span></a></li><li class="l3"><a href="#models"><span class="t">Models</span><span class="pg"></span></a></li><li class="l3"><a href="#water-and-salinity"><span class="t">Water and salinity</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#flash-types"><span class="t">Flash types</span><span class="pg"></span></a></li><li class="l2"><a href="#flow-assurance"><span class="t">Flow assurance</span><span class="pg"></span></a><ul><li class="l3"><a href="#hydrate-inhibitor"><span class="t">Hydrate inhibitor</span><span class="pg"></span></a></li><li class="l3"><a href="#water-content-of-a-gas"><span class="t">Water content of a gas</span><span class="pg"></span></a></li><li class="l3"><a href="#wax"><span class="t">Wax</span><span class="pg"></span></a></li><li class="l3"><a href="#scale"><span class="t">Scale</span><span class="pg"></span></a></li><li class="l3"><a href="#asphaltenes"><span class="t">Asphaltenes</span><span class="pg"></span></a></li><li class="l3"><a href="#mercury"><span class="t">Mercury</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#reading-the-results"><span class="t">Reading the results</span><span class="pg"></span></a><ul><li class="l3"><a href="#phases-and-their-names"><span class="t">Phases and their names</span><span class="pg"></span></a></li><li class="l3"><a href="#copying-the-results"><span class="t">Copying the results</span><span class="pg"></span></a></li><li class="l3"><a href="#whole-fluid"><span class="t">Whole fluid</span><span class="pg"></span></a></li><li class="l3"><a href="#phase-properties"><span class="t">Phase properties</span><span class="pg"></span></a></li><li class="l3"><a href="#notes"><span class="t">Notes</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#phase-envelopes"><span class="t">Phase envelopes</span><span class="pg"></span></a><ul><li class="l3"><a href="#fluids-without-water"><span class="t">Fluids without water</span><span class="pg"></span></a></li><li class="l3"><a href="#fluids-with-water"><span class="t">Fluids with water</span><span class="pg"></span></a></li><li class="l3"><a href="#flow-assurance-lines"><span class="t">Flow-assurance lines</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#pvt-experiments-and-regression"><span class="t">PVT experiments and regression</span><span class="pg"></span></a><ul><li class="l3"><a href="#pvt-experiments"><span class="t">PVT experiments</span><span class="pg"></span></a></li><li class="l3"><a href="#regression-to-pvt-data"><span class="t">Regression to PVT data</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#fluid-tables-for-olga"><span class="t">Fluid tables for OLGA</span><span class="pg"></span></a></li><li class="l2"><a href="#fluid-tables-for-pipesim"><span class="t">Fluid tables for PIPESIM</span><span class="pg"></span></a></li><li class="l2"><a href="#black-oil-tables-for-reservoir-simulators"><span class="t">Black-oil tables for reservoir simulators</span><span class="pg"></span></a></li><li class="l2"><a href="#python"><span class="t">Python</span><span class="pg"></span></a><ul><li class="l3"><a href="#installing-it-on-windows"><span class="t">Installing it on Windows</span><span class="pg"></span></a></li><li class="l3"><a href="#a-first-script"><span class="t">A first script</span><span class="pg"></span></a></li><li class="l3"><a href="#python-reference"><span class="t">Python reference</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#worked-examples"><span class="t">Worked examples</span><span class="pg"></span></a><ul><li class="l3"><a href="#example-1-a-fluid-from-black-oil-data"><span class="t">Example 1: a fluid from black-oil data</span><span class="pg"></span></a></li><li class="l3"><a href="#example-2-hydrate-formation"><span class="t">Example 2: hydrate formation</span><span class="pg"></span></a></li><li class="l3"><a href="#example-3-hydrate-inhibitor-dose"><span class="t">Example 3: hydrate inhibitor dose</span><span class="pg"></span></a></li><li class="l3"><a href="#example-4-water-content-of-a-gas"><span class="t">Example 4: water content of a gas</span><span class="pg"></span></a></li><li class="l3"><a href="#example-5-wax"><span class="t">Example 5: wax</span><span class="pg"></span></a></li><li class="l3"><a href="#example-6-scale-in-a-mixed-water"><span class="t">Example 6: scale in a mixed water</span><span class="pg"></span></a></li><li class="l3"><a href="#example-7-asphaltene-onsets"><span class="t">Example 7: asphaltene onsets</span><span class="pg"></span></a></li><li class="l3"><a href="#example-8-pvt-experiments-and-regression"><span class="t">Example 8: PVT experiments and regression</span><span class="pg"></span></a></li><li class="l3"><a href="#example-9-fluid-tables-for-olga-pipesim-and-a-reservoir-simulator"><span class="t">Example 9: fluid tables for OLGA, PIPESIM and a reservoir simulator</span><span class="pg"></span></a></li><li class="l3"><a href="#example-10-mercury-in-a-gas-and-its-condensate"><span class="t">Example 10: mercury in a gas and its condensate</span><span class="pg"></span></a></li><li class="l3"><a href="#example-11-pc-saft-for-a-reservoir-oil"><span class="t">Example 11: PC-SAFT for a reservoir oil</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#history-and-saving"><span class="t">History and saving</span><span class="pg"></span></a></li><li class="l2"><a href="#support"><span class="t">Support</span><span class="pg"></span></a></li><li class="l2"><a href="#methods-and-references"><span class="t">Methods and references</span><span class="pg"></span></a><ul><li class="l3"><a href="#equations-of-state"><span class="t">Equations of state</span><span class="pg"></span></a></li><li class="l3"><a href="#phase-equilibrium"><span class="t">Phase equilibrium</span><span class="pg"></span></a></li><li class="l3"><a href="#water-model"><span class="t">Water model</span><span class="pg"></span></a></li><li class="l3"><a href="#cpa-and-hydrates"><span class="t">CPA and hydrates</span><span class="pg"></span></a></li><li class="l3"><a href="#flow-assurance_1"><span class="t">Flow assurance</span><span class="pg"></span></a></li><li class="l3"><a href="#black-oil-tables"><span class="t">Black-oil tables</span><span class="pg"></span></a></li><li class="l3"><a href="#transport-properties"><span class="t">Transport properties</span><span class="pg"></span></a></li><li class="l3"><a href="#characterisation"><span class="t">Characterisation</span><span class="pg"></span></a></li></ul></li><li class="l2"><a href="#validation"><span class="t">Validation</span><span class="pg"></span></a></li><li class="l2"><a href="#limits"><span class="t">Limits</span><span class="pg"></span></a></li><li class="l2"><a href="#whats-new"><span class="t">What&#x27;s new</span><span class="pg"></span></a></li></ul></section>
 <p>Flash is a multiphase flash and PVT calculator for oil and gas fluids. It runs entirely on the phone: you enter a
 fluid and conditions, and it gives you the phases, their compositions and properties, phase envelopes, PVT
 experiments and, for fluids with water, the three-phase vapor–hydrocarbon liquid–aqueous equilibrium.</p>
@@ -937,59 +939,539 @@ and the page says where (try finer depletion steps, or PVTG). Then <strong>Share
 file's first lines say which RUNSPEC keywords it needs (DISGAS, and VAPOIL with PVTG).</p>
 <p>The method is in docs/BLACK_OIL_TABLES.md.</p>
 <h2 id="python">Python<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
-<p>The app's calculations are also available from Python on a computer, as the package <strong>flashapp</strong>: the same code as
-the phone, so the numbers are the app's. It covers what the Input page does: the fluid (library components, C7+ or
-carbon-number fractions, or a fluid file), the model choices, every flash type, bubble and dew points, the phase
-envelope and the phase properties, with results as tables (pandas DataFrames). PVT experiments, regression and the
-table exports are not in it yet.</p>
-<p><strong>Installing it (Windows), once:</strong></p>
+<p>The app's calculations are also available from Python on a computer, as the package <strong>flashapp</strong>. It runs the same
+code as the phone, so the numbers are the app's. It covers what the Input page does: the fluid (library components,
+C7+ or carbon-number fractions, or a fluid file from the phone), the model choices, every flash type, bubble and dew
+points, the phase envelope and the phase properties. Results come as tables (pandas DataFrames) that print, plot
+and export to Excel. PVT experiments, regression and the table exports are not in it yet.</p>
+<h3 id="installing-it-on-windows">Installing it on Windows</h3>
+<p>Once:</p>
 <ol>
-<li><strong>Python 3.9 or newer</strong> from python.org (tick <em>Add python.exe to PATH</em> in the installer), if you have none. If
-   the new Python install manager says the legacy 'py' command is still installed, let it open <em>Installed apps</em> and
-   uninstall <strong>Python Launcher</strong>, then open a new Command Prompt.</li>
-<li><strong>Java 17 or newer</strong>: Eclipse Temurin 21 (JRE) from adoptium.net. In the installer, set <em>Set JAVA_HOME variable</em>
-   to <em>Will be installed</em>.</li>
-<li><strong>The package</strong>: on GitHub (signed in), open
-   <code>https://github.com/microferrad/flashapp/releases/tag/latest-build</code> and, under <strong>Assets</strong>, download
-   <code>flashapp-0.1.N-py3-none-any.whl</code> (N is the build number; the repository's front page shows only the tag). In a Command Prompt:
-   <code>py -m pip install --upgrade %USERPROFILE%\Downloads\flashapp-0.1.N-py3-none-any.whl</code>
-   (this also installs JPype1 and pandas). For charts: <code>py -m pip install matplotlib</code>.</li>
+<li><strong>Python 3.9 or newer</strong> from python.org; tick <em>Add python.exe to PATH</em>. If the installer says the legacy 'py'
+   command is still installed, let it open <em>Installed apps</em>, uninstall <strong>Python Launcher</strong>, and open a new Command
+   Prompt.</li>
+<li><strong>Java 17 or newer</strong>: Eclipse Temurin 21 (JRE, .msi) from adoptium.net. In <em>Custom Setup</em>, set <strong>Set or
+   override JAVA_HOME</strong> to <em>Will be installed on local hard drive</em>. Check with <code>java -version</code>.</li>
+<li><strong>The package</strong>: signed in to GitHub, open
+   github.com/microferrad/flashapp/releases/tag/latest-build and under <strong>Assets</strong> download
+   <code>flashapp-0.1.N-py3-none-any.whl</code> (N is the build number). Then, in a Command Prompt:</li>
 </ol>
-<p>To update, download the new build's .whl and run the same command. <code>flashapp.version()</code> tells the build you have.</p>
-<p><strong>Using it:</strong></p>
-<p>```python
-import flashapp as fa</p>
-<p>oil = fa.Fluid({"N2": 0.03, "CO2": 2.02, "C1": 51.53, "C2": 8.07, "C3": 5.04, "iC4": 0.83, "nC4": 2.04,
-                "iC5": 0.84, "nC5": 1.05, "nC6": 1.38},
-               plus={"carbon": 7, "mole": 27.17, "M": 217, "density": 0.891}, eos="PR78")
-r = oil.flash(T=82.2, P=200)      # PT flash, degC and bar
-r.phases                          # properties: one row per property, one column per phase
-r.composition                     # feed and phase compositions, mol %
-r.whole                           # whole-fluid H, S, U, V, density, M
-oil.bubble_point(T=82.2).P        # bar
-oil.flash("PH", P=50, H=-150)     # any flash type: "PS", "TV", "Dew T", "Fraction P", "Hydrate T", "Wax", ...
-env = oil.envelope()              # env.points, env.critical, env.cricondenbar, env.plot()
-oil.components()                  # the characterised components with Tc, Pc, omega, volume shift, source
-```</p>
-<ul>
-<li><strong>Units.</strong> By default the app's: °C, bar, kJ/mol, J/(mol K), m³/kmol, kg/m³, g/mol, cP, mW/(m K), mN/m, mol %.
-  <code>fa.set_units("SI")</code> or <code>fa.set_units("field")</code> (°F, psia, Btu/lbmol, ft³/lbmol, lb/ft³, ...) changes them for
-  later calls; <code>units=</code> does it for one call; <code>{"base": "app", "temperature": "K"}</code> changes single quantities. The
-  plus fraction's M (g/mol) and density (g/cm³ at 15 °C) are always in those units, as in the app.</li>
-<li><strong>Models.</strong> <code>eos=</code> "SRK", "PR76", "PR78", "CPA" or "PC-SAFT"; <code>kij=</code>, <code>volume_translation=</code>, <code>correlations=</code>,
-  <code>split=</code>, <code>lump_groups=</code>, <code>viscosity=</code>, <code>ift=</code>, <code>salinity=</code> (mol/kg) as on the Models and Characterisation cards.
-  Any other Input-page field by its stored name, e.g. <code>inhibitor="MeOH"</code>.</li>
-<li><strong>Fluid files.</strong> <code>fa.Fluid.load("fluid.flash.json")</code> reads a fluid file, such as the workspace.flash.json in a
-  feedback zip, with its regression; <code>oil.save("oil.flash.json")</code> writes one that ⋮ → Open fluid file… opens on the
-  phone. <code>fa.Fluid.preset("Natural gas")</code> gives the app's example fluids (<code>fa.presets()</code>).</li>
-<li><strong>Results.</strong> <code>r.solutions</code> holds every solution (a TH flash or a saturation search can have more than one); <code>r.text</code>
-  is the app's results table, as Copy or CSV gives it, including the hydrate, wax, scale, asphaltene, mercury and
-  water-content results, and <code>r.table("Hydrate")</code> picks one section. <code>fa.library()</code> lists the component ids.</li>
-<li>Errors come with the app's message (<code>fa.FlashError</code>), e.g. a hydrate flash without CPA.</li>
-<li><strong>Charts</strong>: <code>env.plot()</code> draws with matplotlib (<code>py -m pip install matplotlib</code>); then <code>plt.show()</code> for a window, or
-  <code>plt.savefig("envelope.png", dpi=150)</code> for a file. Save scripts as UTF-8: Python refuses a file with a ° sign
-  saved in the old Windows character set.</li>
-</ul>
+<pre><code>py -m pip install --upgrade %USERPROFILE%\Downloads\flashapp-0.1.N-py3-none-any.whl
+py -m pip install matplotlib
+</code></pre>
+<p>The first line also installs JPype1 (the link to Java) and pandas; matplotlib is only for charts. To update, download
+the new build's .whl and run the first line again. <code>fa.version()</code> tells you the build you have.</p>
+<p>Check that it works (dew point of the example gas at 50 bar: 134.515 °C):</p>
+<pre><code>py -c &quot;import flashapp as fa; print(fa.Fluid.preset('Natural gas').dew_point(P=50))&quot;
+</code></pre>
+<p>Write longer work as a script file, e.g. <code>myfluid.py</code>, run with <code>py myfluid.py</code>, or in Jupyter
+(<code>py -m pip install jupyterlab</code>, then <code>py -m jupyter lab</code>), which shows tables and charts in the page. Save scripts as
+UTF-8: Python refuses a file with a ° sign saved in the old Windows character set.</p>
+<h3 id="a-first-script">A first script</h3>
+<pre><code class="language-python">import flashapp as fa
+
+# The fluid: library components in mol %, and the C7+ fraction
+oil = fa.Fluid(
+    {&quot;N2&quot;: 0.03, &quot;CO2&quot;: 2.02, &quot;C1&quot;: 51.53, &quot;C2&quot;: 8.07,
+     &quot;C3&quot;: 5.04, &quot;iC4&quot;: 0.83, &quot;nC4&quot;: 2.04, &quot;iC5&quot;: 0.84,
+     &quot;nC5&quot;: 1.05, &quot;nC6&quot;: 1.38},
+    plus={&quot;carbon&quot;: 7, &quot;mole&quot;: 27.17, &quot;M&quot;: 217, &quot;density&quot;: 0.891},
+    eos=&quot;PR78&quot;)
+
+# A PT flash at 82.2 degC and 200 bar
+r = oil.flash(T=82.2, P=200)
+print(r)                          # one line: type, T, P, phases
+print(r.phases.to_string())       # properties, one column per phase
+print(r.composition.to_string())  # feed and phases, mol %
+print(r.ift)                      # interfacial tension, mN/m
+
+# Saturation points
+print(oil.bubble_point(T=82.2).P)   # bubble pressure, bar
+print(oil.bubble_point(P=150).T)    # bubble temperature, degC
+
+# Other flash types
+r2 = oil.flash(&quot;PH&quot;, P=50, H=-150)  # H in kJ/mol
+print(r2.T)
+
+# Phase envelope, as a chart
+import matplotlib.pyplot as plt
+env = oil.envelope()
+print(env.critical)                 # (T, P)
+env.plot()
+plt.savefig(&quot;envelope.png&quot;, dpi=150)  # or plt.show()
+
+# Tables to Excel (needs: py -m pip install openpyxl)
+r.phases.to_excel(&quot;phases.xlsx&quot;)
+</code></pre>
+<h3 id="python-reference">Python reference</h3>
+<p><code>import flashapp as fa</code>, then everything below is <code>fa.</code> something. Typing <code>help(fa.Fluid)</code> (or any other name) in
+Python prints the same descriptions.</p>
+<p><strong>Units.</strong> Inputs and results are in a units set; the default is the app's.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th><code>"app"</code> (default)</th>
+<th><code>"SI"</code></th>
+<th><code>"field"</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temperature</td>
+<td>°C</td>
+<td>K</td>
+<td>°F</td>
+</tr>
+<tr>
+<td>Pressure</td>
+<td>bar</td>
+<td>Pa</td>
+<td>psia</td>
+</tr>
+<tr>
+<td>Enthalpy, internal and Gibbs energy</td>
+<td>kJ/mol</td>
+<td>J/mol</td>
+<td>Btu/lbmol</td>
+</tr>
+<tr>
+<td>Entropy, Cp, Cv</td>
+<td>J/(mol K)</td>
+<td>J/(mol K)</td>
+<td>Btu/(lbmol °F)</td>
+</tr>
+<tr>
+<td>Molar volume</td>
+<td>m³/kmol</td>
+<td>m³/mol</td>
+<td>ft³/lbmol</td>
+</tr>
+<tr>
+<td>Density</td>
+<td>kg/m³</td>
+<td>kg/m³</td>
+<td>lb/ft³</td>
+</tr>
+<tr>
+<td>Molar mass</td>
+<td>g/mol</td>
+<td>kg/mol</td>
+<td>lb/lbmol</td>
+</tr>
+<tr>
+<td>Viscosity</td>
+<td>cP</td>
+<td>Pa s</td>
+<td>cP</td>
+</tr>
+<tr>
+<td>Thermal conductivity</td>
+<td>mW/(m K)</td>
+<td>W/(m K)</td>
+<td>Btu/(h ft °F)</td>
+</tr>
+<tr>
+<td>Interfacial tension</td>
+<td>mN/m</td>
+<td>N/m</td>
+<td>dyn/cm</td>
+</tr>
+<tr>
+<td>Joule-Thomson coefficient</td>
+<td>K/bar</td>
+<td>K/Pa</td>
+<td>°F/psi</td>
+</tr>
+<tr>
+<td>Compositions, phase amounts</td>
+<td>mol %</td>
+<td>mole fraction</td>
+<td>mol %</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fa.set_units(u)</code></td>
+<td>Sets the units for all later calls: <code>"app"</code>, <code>"SI"</code>, <code>"field"</code>, or a dict that changes single quantities, e.g. <code>{"base": "app", "temperature": "K", "pressure": "psia"}</code> (quantity names: temperature, pressure, molar_energy, molar_entropy, heat_capacity, molar_volume, density, molar_mass, viscosity, conductivity, surface_tension, joule_thomson, fraction).</td>
+</tr>
+<tr>
+<td><code>fa.get_units()</code></td>
+<td>The current units set.</td>
+</tr>
+<tr>
+<td><code>units=</code></td>
+<td>On any calculation below: the units for that call only.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Row and column names of every table include their units, e.g. <code>Density, kg/m³</code>.</p>
+<p><strong>Making a fluid</strong></p>
+<p><code>fa.Fluid(components, plus=None, scn=None, eos="PR78", kij="EPPR78", volume_translation=True,
+correlations="AUTO", split="AUTO", lump_groups=0, viscosity="CSP", ift="DANESH", salinity=0, **options)</code></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Argument</th>
+<th>Meaning (as on the app's Input page)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>components</code></td>
+<td>Dict of library component id to amount, e.g. <code>{"C1": 85, "C2": 10, "C3": 5}</code>. Amounts in mol % or any amounts (normalised). <code>fa.library()</code> lists the ids.</td>
+</tr>
+<tr>
+<td><code>plus</code></td>
+<td>The plus fraction: <code>{"carbon": 7, "mole": 27.17, "M": 217, "density": 0.891}</code>: first carbon number, amount (same basis as the components), molar mass in g/mol and density in g/cm³ at 15 °C. These are always in these units.</td>
+</tr>
+<tr>
+<td><code>scn</code></td>
+<td>Carbon-number fractions before the plus fraction, as the app's box: text lines <code>"n mol% M density"</code>, or a list of tuples <code>[(7, 3.2, 96, 0.738), (8, 2.9, 107, 0.765)]</code>.</td>
+</tr>
+<tr>
+<td><code>eos</code></td>
+<td><code>"SRK"</code>, <code>"PR76"</code>, <code>"PR78"</code>, <code>"CPA"</code> (CPA with SRK) or <code>"PC-SAFT"</code>.</td>
+</tr>
+<tr>
+<td><code>kij</code></td>
+<td><code>"EPPR78"</code> (temperature-dependent) or <code>"ZERO"</code>.</td>
+</tr>
+<tr>
+<td><code>volume_translation</code></td>
+<td><code>True</code> or <code>False</code>.</td>
+</tr>
+<tr>
+<td><code>correlations</code></td>
+<td>C7+ correlations: <code>"AUTO"</code>, <code>"PEDERSEN"</code>, <code>"RD1987_KESLER_LEE"</code>, <code>"TWU"</code>.</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td><code>"AUTO"</code>, <code>"PEDERSEN_LOGARITHMIC"</code>, <code>"WHITSON_GAMMA"</code>.</td>
+</tr>
+<tr>
+<td><code>lump_groups</code></td>
+<td>Number of lumped C7+ groups; 0 = no lumping.</td>
+</tr>
+<tr>
+<td><code>viscosity</code></td>
+<td><code>"CSP"</code> or <code>"LBC"</code>.</td>
+</tr>
+<tr>
+<td><code>ift</code></td>
+<td><code>"WEINAUG_KATZ"</code>, <code>"DANESH"</code>, <code>"LEE_CHIEN"</code>, <code>"LEE_CHIEN_PEDERSEN"</code>.</td>
+</tr>
+<tr>
+<td><code>salinity</code></td>
+<td>NaCl in the water, mol/kg.</td>
+</tr>
+<tr>
+<td><code>**options</code></td>
+<td>Any other Input-page field by the name it has in a fluid file, with the value as stored there: e.g. <code>inhibitor="MeOH"</code> (MeOH, MEG, DEG, TEG), <code>saraAsphaltenes="4.5"</code>, or <code>heavyKind="DISTILLATION"</code> with <code>curveType</code>, <code>curveText</code>, <code>curveGravity</code>. To see these names, save a fluid with <code>oil.save()</code>, or unzip the phone's feedback zip (⋮ → Send feedback, sent to yourself), and open the .flash.json file in a text editor.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Other ways to make a fluid</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fa.Fluid.load("file.flash.json")</code></td>
+<td>A fluid file, or (build 733 on) the phone's feedback zip as it is (⋮ → Send feedback, sent to yourself): the fluid, inputs and conditions on the phone, with its PVT regression if it has one.</td>
+</tr>
+<tr>
+<td><code>fa.Fluid.preset("Natural gas")</code></td>
+<td>One of the app's example fluids; <code>fa.presets()</code> lists their names.</td>
+</tr>
+<tr>
+<td><code>oil.copy(eos="SRK", lumpGroups=6)</code></td>
+<td>A copy with Input-page fields changed (names as in a fluid file).</td>
+</tr>
+<tr>
+<td><code>oil.save("oil.flash.json")</code></td>
+<td>Writes a fluid file; on the phone ⋮ → Open fluid file… opens it.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Fluid properties</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oil.components()</code></td>
+<td>Table of the characterised components (library and C7+ pseudocomponents): feed, M, Tc, Pc, Vc, ω, Tb, volume shift and the data source.</td>
+</tr>
+<tr>
+<td><code>oil.kij()</code></td>
+<td>The binary interaction parameters used, as a table.</td>
+</tr>
+<tr>
+<td><code>oil.model</code></td>
+<td>The model name, e.g. <code>"PR78"</code>.</td>
+</tr>
+<tr>
+<td><code>oil.input</code></td>
+<td>All Input-page fields (a dict, as in a fluid file).</td>
+</tr>
+<tr>
+<td><code>oil.regressed</code></td>
+<td><code>True</code> if a PVT-regressed characterisation is applied.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Calculations</strong></p>
+<p><code>oil.flash(type="PT", T=None, P=None, units=None, **specs)</code> runs any of the app's flash types and returns a
+<strong>Result</strong>. T or P not given: the value stored in the fluid (from a file). Type names as in the app, upper or lower
+case, spaces or underscores (<code>"Bubble P"</code>, <code>"BUBBLE_P"</code>, <code>"bubble p"</code>).</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>Inputs</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"PT"</code></td>
+<td><code>T</code>, <code>P</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"PH"</code>, <code>"PS"</code>, <code>"PU"</code></td>
+<td><code>P</code> and <code>H</code>, <code>S</code> or <code>U</code></td>
+<td>H and U molar energy, S molar entropy</td>
+</tr>
+<tr>
+<td><code>"TH"</code>, <code>"TS"</code>, <code>"TV"</code></td>
+<td><code>T</code> and <code>H</code>, <code>S</code> or <code>V</code></td>
+<td>V molar volume</td>
+</tr>
+<tr>
+<td><code>"UV"</code>, <code>"SV"</code></td>
+<td><code>U</code> or <code>S</code>, and <code>V</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Bubble P"</code>, <code>"Dew P"</code></td>
+<td><code>T</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Bubble T"</code>, <code>"Dew T"</code></td>
+<td><code>P</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Fraction P"</code></td>
+<td><code>T</code>, <code>vf</code></td>
+<td>vf: vapour fraction, mol/mol</td>
+</tr>
+<tr>
+<td><code>"Fraction T"</code></td>
+<td><code>P</code>, <code>vf</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Hydrate T"</code></td>
+<td><code>P</code></td>
+<td>needs <code>eos="CPA"</code> and water</td>
+</tr>
+<tr>
+<td><code>"Hydrate P"</code></td>
+<td><code>T</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Inhibitor"</code></td>
+<td><code>P</code>, <code>T</code>, <code>water_rate</code></td>
+<td>water rate m³/d; inhibitor by <code>inhibitor=</code> on the fluid</td>
+</tr>
+<tr>
+<td><code>"Water content"</code></td>
+<td><code>P</code>, <code>T</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>"Wax"</code></td>
+<td><code>P</code>, <code>T</code>, optional <code>shear_rate</code></td>
+<td>shear rate 1/s</td>
+</tr>
+<tr>
+<td><code>"Scale"</code></td>
+<td><code>P</code>, <code>T</code></td>
+<td>water analysis by <code>water1=</code> on the fluid</td>
+</tr>
+<tr>
+<td><code>"Asphaltene"</code></td>
+<td><code>P</code>, <code>T</code></td>
+<td>SARA by <code>saraSaturates=</code> etc. on the fluid</td>
+</tr>
+<tr>
+<td><code>"Mercury"</code></td>
+<td><code>P</code>, <code>T</code>, optional <code>mercury</code></td>
+<td>mercury µg/Sm³</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>fa.flash_types()</code> lists the types with the app's labels and inputs.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Shortcuts</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oil.bubble_point(T=…)</code> or <code>oil.bubble_point(P=…)</code></td>
+<td>Bubble pressure at T, or bubble temperature at P.</td>
+</tr>
+<tr>
+<td><code>oil.dew_point(T=…)</code> or <code>oil.dew_point(P=…)</code></td>
+<td>Dew pressure at T, or dew temperature at P.</td>
+</tr>
+<tr>
+<td><code>oil.envelope()</code></td>
+<td>The phase envelope: an <strong>Envelope</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A Result</strong> (from <code>flash</code>, <code>bubble_point</code>, <code>dew_point</code>)</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r.T</code>, <code>r.P</code></td>
+<td>Temperature and pressure of the (first) solution.</td>
+</tr>
+<tr>
+<td><code>r.phases</code></td>
+<td>Table of phase properties: rows Phase amount, Molar mass, Density, Molar volume, Z factor, Viscosity, Thermal conductivity, Cp, Cv, Speed of sound, Joule-Thomson, Enthalpy, Entropy, Internal energy, Gibbs energy, Isothermal compressibility, Thermal expansivity; one column per phase. Pick one value with e.g. <code>r.phases.loc["Density, kg/m³", "Liquid"]</code>.</td>
+</tr>
+<tr>
+<td><code>r.composition</code></td>
+<td>Table of compositions: one row per component, columns Feed and each phase.</td>
+</tr>
+<tr>
+<td><code>r.whole</code></td>
+<td>Whole-fluid enthalpy, entropy, internal energy, molar volume, density and molar mass (and water cut and emulsion viscosity with oil and water).</td>
+</tr>
+<tr>
+<td><code>r.ift</code></td>
+<td>Interfacial tension (None with one phase).</td>
+</tr>
+<tr>
+<td><code>r.phase_names</code></td>
+<td>The phases, e.g. <code>['Vapor', 'Liquid']</code>.</td>
+</tr>
+<tr>
+<td><code>r.solutions</code></td>
+<td>All solutions: a TH or PU flash, or a saturation search, can find more than one. Each has <code>T</code>, <code>P</code>, <code>phases</code>, <code>composition</code>, <code>whole</code>, <code>ift</code>, <code>label</code>.</td>
+</tr>
+<tr>
+<td><code>r.notes</code></td>
+<td>The app's notes on the calculation.</td>
+</tr>
+<tr>
+<td><code>r.text</code></td>
+<td>The app's full results table as text (as Copy and CSV give it), including the hydrate, wax, scale, asphaltene, mercury and water-content results.</td>
+</tr>
+<tr>
+<td><code>r.table("Hydrate")</code></td>
+<td>One section of <code>r.text</code> by its title, as rows of cells.</td>
+</tr>
+<tr>
+<td><code>r.model</code>, <code>r.flash_type</code></td>
+<td>The model and flash type used.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>An Envelope</strong> (from <code>oil.envelope()</code>)</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>env.points</code></td>
+<td>Table of the envelope: T, P, type (BUBBLE or DEW), interpolated.</td>
+</tr>
+<tr>
+<td><code>env.critical</code>, <code>env.cricondenbar</code>, <code>env.cricondentherm</code></td>
+<td>Each (T, P), or None.</td>
+</tr>
+<tr>
+<td><code>env.three_phase</code></td>
+<td>Where a three-phase region starts, if found.</td>
+</tr>
+<tr>
+<td><code>env.plot(ax=None)</code></td>
+<td>Draws bubble and dew lines and the special points with matplotlib; returns the axes. Then <code>plt.show()</code> or <code>plt.savefig("file.png")</code>.</td>
+</tr>
+<tr>
+<td><code>env.notes</code></td>
+<td>The app's notes.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Other functions</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fa.library()</code></td>
+<td>Table of the component library: id, name, formula, M, Tc, Pc, ω.</td>
+</tr>
+<tr>
+<td><code>fa.presets()</code></td>
+<td>Names of the app's example fluids.</td>
+</tr>
+<tr>
+<td><code>fa.flash_types()</code></td>
+<td>The flash types and their inputs.</td>
+</tr>
+<tr>
+<td><code>fa.version()</code></td>
+<td>The build of the engine.</td>
+</tr>
+<tr>
+<td><code>fa.FlashError</code></td>
+<td>The error raised when a calculation cannot be done, with the app's message (e.g. a hydrate flash without CPA). Catch it with <code>try: … except fa.FlashError as e: print(e)</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All tables are pandas DataFrames: <code>print(t.to_string())</code> prints all of one, <code>t.to_excel("file.xlsx")</code> (with openpyxl
+installed) and <code>t.to_csv("file.csv")</code> save it.</p>
 <h2 id="worked-examples">Worked examples<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
 <p>Each example starts from one of the <strong>Example fluids ▾</strong> on the Input page, so you can follow it on your phone and
 compare. The numbers are the app's own (Peng–Robinson 1978 with E-PPR78 unless said otherwise); an automatic test
