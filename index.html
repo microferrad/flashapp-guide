@@ -948,7 +948,8 @@ file's first lines say which RUNSPEC keywords it needs (DISGAS, and VAPOIL with 
 code as the phone, so the numbers are the app's. It covers what the Input page does: the fluid (library components,
 C7+ or carbon-number fractions, or a fluid file from the phone), the model choices, every flash type, bubble and dew
 points, the phase envelope and the phase properties. Results come as tables (pandas DataFrames) that print, plot
-and export to Excel. PVT experiments, regression and the table exports are not in it yet.</p>
+and export to Excel. It also has the PVT experiments and the regression, the P–H diagram and quality lines, and the
+OLGA, PIPESIM and black-oil tables.</p>
 <h3 id="installing-it-on-windows">Installing it on Windows</h3>
 <p>Once:</p>
 <ol>
@@ -1353,8 +1354,8 @@ case, spaces or underscores (<code>"Bubble P"</code>, <code>"BUBBLE_P"</code>, <
 <td>Dew pressure at T, or dew temperature at P.</td>
 </tr>
 <tr>
-<td><code>oil.envelope()</code></td>
-<td>The phase envelope: an <strong>Envelope</strong>.</td>
+<td><code>oil.envelope(quality=False, isotherms=None, betas=None)</code></td>
+<td>The Envelope page: without water an <strong>Envelope</strong>, with water the phase boundary lines, a <strong>Boundaries</strong>. <code>quality=True</code> adds the vapour-fraction (quality) lines; <code>isotherms=[…]</code> (temperatures) the P–H isotherms.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1436,11 +1437,110 @@ case, spaces or underscores (<code>"Bubble P"</code>, <code>"BUBBLE_P"</code>, <
 </tr>
 <tr>
 <td><code>env.plot(ax=None)</code></td>
-<td>Draws bubble and dew lines and the special points with matplotlib; returns the axes. Then <code>plt.show()</code> or <code>plt.savefig("file.png")</code>.</td>
+<td>Draws bubble and dew lines, the special points and any quality lines with matplotlib; returns the axes. Then <code>plt.show()</code> or <code>plt.savefig("file.png")</code>.</td>
+</tr>
+<tr>
+<td><code>env.quality_lines</code></td>
+<td>With <code>quality=True</code>: one table per vapour fraction (T, P, H, metastable), the fraction in <code>.attrs["beta"]</code>.</td>
+</tr>
+<tr>
+<td><code>env.isotherms</code></td>
+<td>With <code>isotherms=[…]</code>: {temperature: table of P, H, vapour fraction, number of phases}.</td>
+</tr>
+<tr>
+<td><code>env.ph_envelope</code></td>
+<td>The envelope with each point's enthalpy (T, P, H, type), for the P–H diagram.</td>
+</tr>
+<tr>
+<td><code>env.plot_ph(ax=None)</code></td>
+<td>Draws the P–H diagram: envelope, quality lines, isotherms.</td>
 </tr>
 <tr>
 <td><code>env.notes</code></td>
 <td>The app's notes.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boundaries</strong> (from <code>envelope()</code> of a fluid with water)</p>
+<div class="scroll"><table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>b.lines</code></td>
+<td>One table per boundary line (T, P, metastable); <code>.attrs["incipient"]</code> is the phase that appears there (VAPOUR, LIQUID or AQUEOUS), <code>.attrs["present"]</code> the phases present.</td>
+</tr>
+<tr>
+<td><code>b.quality_lines</code>, <code>b.isotherms</code></td>
+<td>As for an Envelope (hydrocarbon vapour fraction; the tables also say where free water is present).</td>
+</tr>
+<tr>
+<td><code>b.plot(ax=None)</code></td>
+<td>Draws the lines (coloured by the phase that appears) and the quality lines.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The P–H enthalpies are the equation of state's: the steam-table correction for water is in the results and energy
+flashes, not yet in the diagrams.</p>
+<p><strong>PVT experiments and regression</strong> (as the app's PVT pages; units always the PVT page's: °C, bar)</p>
+<pre><code class="language-python">cme = oil.pvt(&quot;CME&quot;, T=82.2, pressures=[400, 300, 200, 100])
+cme.table                      # pressure, V/Vsat, liquid %, Z, density (and the measured values if given)
+dl = oil.pvt(&quot;DL&quot;, T=82.2, measured=[[262.75, 1.86, 276, None, None],
+                                     [200, 1.65, 196, None, None]])   # rows: P, Bo, Rs, oil density, gas Z
+reg = oil.regress([&quot;C2&quot;, &quot;C3&quot;, &quot;VOLUME_SHIFT&quot;])
+reg                            # fitted values and objective before -&gt; after
+better = reg.fluid             # the fluid with the regression applied
+</code></pre>
+<div class="scroll"><table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oil.pvt(experiment, T=…, pressures=…, measured=…, …)</code></td>
+<td>Runs <code>"CME"</code>, <code>"DL"</code>, <code>"CVD"</code>, <code>"Separator"</code> or <code>"Swelling"</code>. <code>measured</code>: rows of numbers (None where not measured) in the columns of <code>fa.EXPERIMENTS[name]</code>; <code>measured_psat</code>; Separator: <code>stages=[(P, T), …]</code> (the last before the stock tank), <code>measured_bo_sat</code>, <code>measured_sto_density</code>; Swelling: <code>gas={"CO2": 100}</code>, <code>pressures</code> = mol gas per mol oil; <code>weight</code>, <code>use_in_regression</code>. With no arguments, runs the experiment stored in a loaded fluid file. Returns a <strong>PvtResult</strong>; the setup is kept in the fluid.</td>
+</tr>
+<tr>
+<td><code>result.table</code>, <code>result.plot("Bo")</code></td>
+<td>The results (calculated, and measured where given) as a table; a plot of one quantity.</td>
+</tr>
+<tr>
+<td><code>oil.experiments</code></td>
+<td>The experiments kept in the fluid (from a file or <code>pvt</code>), saved with <code>oil.save()</code>.</td>
+</tr>
+<tr>
+<td><code>oil.regress(parameters)</code></td>
+<td>Regression to the measured data of the kept experiments: <code>"C2"</code>, <code>"C3"</code> (Tc), <code>"D2"</code>, <code>"D3"</code> (Pc), <code>"E2"</code> (m) of Pedersen's correlations, <code>"VOLUME_SHIFT"</code> (C7+ volume shift multiplier). Returns a <strong>Regression</strong>: <code>values</code> (start, fitted), <code>objective</code> (before, after), <code>points</code> (observed, before, after), <code>notes</code>, <code>fluid</code> (with the result applied).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Fluid tables for other programs</strong> (as ⋮ → OLGA, PIPESIM and Black-oil tables)</p>
+<div class="scroll"><table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>oil.olga_table(path, P=(1.01325, 301, 21), T=(-10, 190, 21), name=None)</code></td>
+<td>OLGA .tab file (fixed format; LedaFlow reads it too). <code>P</code>, <code>T</code>: lowest, highest, number of points, in the current units. Returns the text; writes <code>path</code> if given.</td>
+</tr>
+<tr>
+<td><code>oil.pipesim_table(path, P=…, T=…, name=None, emulsion=False)</code></td>
+<td>PIPESIM .pvt file.</td>
+</tr>
+<tr>
+<td><code>oil.black_oil_tables(path, T=…, stages=[(P, T), …], field=False, depletion="auto", …)</code></td>
+<td>ECLIPSE black-oil include file (PVTO, PVDG or PVTG, PVTW, DENSITY) and its CSV beside it; °C and bar. Returns a <strong>BlackOil</strong>: <code>eclipse</code>, <code>csv</code>, <code>preview</code> (table of the saturated values), <code>summary</code>, <code>warnings</code>.</td>
 </tr>
 </tbody>
 </table></div>
@@ -2070,6 +2170,8 @@ P.L. Moses, J. Pet. Technol. 38 (1986) 715 (laboratory convention, option). Keyw
 <h2 id="whats-new">What's new<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
 <p><strong>16 December 2026</strong></p>
 <ul>
+<li><strong>Python</strong>: PVT experiments and regression, the P–H diagram and quality lines, the phase boundary lines with water,
+  and the OLGA, PIPESIM and black-oil tables.</li>
 <li><strong>Water enthalpy</strong>: the water in the aqueous phase takes its enthalpy, entropy and heat capacity from the steam
   tables (IAPWS-IF97), in the results and the energy flashes.</li>
 <li><strong>Oil with free water, SRK and CPA</strong>: the C7+ fractions were far too soluble in water, so an oil with free water could
