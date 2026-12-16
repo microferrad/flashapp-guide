@@ -1845,7 +1845,8 @@ al. (1988) measured at 82.2 °C (Pedersen et al. 2024, Table 10.23).</p>
 <ul>
 <li><strong>Aqueous phase</strong>: Søreide and Whitson (1992) parameters for the aqueous phase (alpha function for water, salinity
   dependent k_ij), refitted for hydrocarbons to the IUPAC-NIST recommended alkane–water solubilities (Mączyński et al.
-  2004), levelling off above C11. The hydrocarbon phases keep their own k_ij.</li>
+  2004), levelling off above C11. The hydrocarbon phases keep their own k_ij. C7+ fractions (pseudocomponents) take
+  their water k_ij from their own solubility in water by size, with PR, SRK and CPA alike.</li>
 <li><strong>Brine density</strong>: Spivey, McCain and North (2004), with dissolved components at their partial molar volumes.</li>
 <li><strong>Brine viscosity</strong>: Kestin, Khalifa and Correia (1981) up to 125 °C, extended to 300 °C by Spivey et al. (2004).</li>
 <li><strong>Brine thermal conductivity</strong>: Ozbek and Phillips (1980).</li>
@@ -2067,6 +2068,14 @@ P.L. Moses, J. Pet. Technol. 38 (1986) 715 (laboratory convention, option). Keyw
   point the three-phase flash may not converge, so the lines' ends there are less certain.</li>
 </ul>
 <h2 id="whats-new">What's new<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
+<p><strong>16 December 2026</strong></p>
+<ul>
+<li><strong>Water enthalpy</strong>: the water in the aqueous phase takes its enthalpy, entropy and heat capacity from the steam
+  tables (IAPWS-IF97), in the results and the energy flashes.</li>
+<li><strong>Oil with free water, SRK and CPA</strong>: the C7+ fractions were far too soluble in water, so an oil with free water could
+  come out as one liquid holding oil and water; now vapour, oil and water. The three-phase flash also retries from free
+  water when its answer looks like that.</li>
+</ul>
 <p><strong>15 December 2026</strong></p>
 <ul>
 <li><strong>Python</strong>: the app's calculations from Python on a computer (package flashapp; chapter Python).</li>
