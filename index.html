@@ -944,11 +944,14 @@ envelope and the phase properties, with results as tables (pandas DataFrames). P
 table exports are not in it yet.</p>
 <p><strong>Installing it (Windows), once:</strong></p>
 <ol>
-<li><strong>Python 3.9 or newer</strong> from python.org (tick <em>Add python.exe to PATH</em> in the installer), if you have none.</li>
+<li><strong>Python 3.9 or newer</strong> from python.org (tick <em>Add python.exe to PATH</em> in the installer), if you have none. If
+   the new Python install manager says the legacy 'py' command is still installed, let it open <em>Installed apps</em> and
+   uninstall <strong>Python Launcher</strong>, then open a new Command Prompt.</li>
 <li><strong>Java 17 or newer</strong>: Eclipse Temurin 21 (JRE) from adoptium.net. In the installer, set <em>Set JAVA_HOME variable</em>
    to <em>Will be installed</em>.</li>
-<li><strong>The package</strong>: on GitHub, open the repository's <strong>Releases → Latest build</strong> and download the file
-   <code>flashapp-0.1.N-py3-none-any.whl</code> (N is the build number). In a Command Prompt:
+<li><strong>The package</strong>: on GitHub (signed in), open
+   <code>https://github.com/microferrad/flashapp/releases/tag/latest-build</code> and, under <strong>Assets</strong>, download
+   <code>flashapp-0.1.N-py3-none-any.whl</code> (N is the build number; the repository's front page shows only the tag). In a Command Prompt:
    <code>py -m pip install --upgrade %USERPROFILE%\Downloads\flashapp-0.1.N-py3-none-any.whl</code>
    (this also installs JPype1 and pandas). For charts: <code>py -m pip install matplotlib</code>.</li>
 </ol>
@@ -959,7 +962,7 @@ import flashapp as fa</p>
 <p>oil = fa.Fluid({"N2": 0.03, "CO2": 2.02, "C1": 51.53, "C2": 8.07, "C3": 5.04, "iC4": 0.83, "nC4": 2.04,
                 "iC5": 0.84, "nC5": 1.05, "nC6": 1.38},
                plus={"carbon": 7, "mole": 27.17, "M": 217, "density": 0.891}, eos="PR78")
-r = oil.flash(T=82.2, P=200)      # PT flash, °C and bar
+r = oil.flash(T=82.2, P=200)      # PT flash, degC and bar
 r.phases                          # properties: one row per property, one column per phase
 r.composition                     # feed and phase compositions, mol %
 r.whole                           # whole-fluid H, S, U, V, density, M
@@ -983,6 +986,9 @@ oil.components()                  # the characterised components with Tc, Pc, om
   is the app's results table, as Copy or CSV gives it, including the hydrate, wax, scale, asphaltene, mercury and
   water-content results, and <code>r.table("Hydrate")</code> picks one section. <code>fa.library()</code> lists the component ids.</li>
 <li>Errors come with the app's message (<code>fa.FlashError</code>), e.g. a hydrate flash without CPA.</li>
+<li><strong>Charts</strong>: <code>env.plot()</code> draws with matplotlib (<code>py -m pip install matplotlib</code>); then <code>plt.show()</code> for a window, or
+  <code>plt.savefig("envelope.png", dpi=150)</code> for a file. Save scripts as UTF-8: Python refuses a file with a ° sign
+  saved in the old Windows character set.</li>
 </ul>
 <h2 id="worked-examples">Worked examples<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
 <p>Each example starts from one of the <strong>Example fluids ▾</strong> on the Input page, so you can follow it on your phone and
