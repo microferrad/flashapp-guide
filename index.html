@@ -1183,7 +1183,7 @@ correlations="AUTO", split="AUTO", lump_groups=0, viscosity="CSP", ift="DANESH",
 </tr>
 <tr>
 <td><code>**options</code></td>
-<td>Any other Input-page field by the name it has in a fluid file, with the value as stored there: e.g. <code>inhibitor="MeOH"</code> (MeOH, MEG, DEG, TEG), <code>saraAsphaltenes="4.5"</code>, or <code>heavyKind="DISTILLATION"</code> with <code>curveType</code>, <code>curveText</code>, <code>curveGravity</code>. To see these names, save a fluid with <code>oil.save()</code>, or unzip the phone's feedback zip (⋮ → Send feedback, sent to yourself), and open the .flash.json file in a text editor.</td>
+<td>Any other Input-page field by the name it has in a fluid file, with the value as stored there: e.g. <code>inhibitor="MeOH"</code> (MeOH, MEG, DEG, TEG), <code>saraAs="4.5"</code> (SARA: <code>saraS</code>, <code>saraA</code>, <code>saraR</code>, <code>saraAs</code>, wt %), or <code>heavyKind="DISTILLATION"</code> with <code>curveType</code>, <code>curveText</code>, <code>curveGravity</code>. To see these names, save a fluid with <code>oil.save()</code>, or unzip the phone's feedback zip (⋮ → Send feedback, sent to yourself), and open the .flash.json file in a text editor.</td>
 </tr>
 </tbody>
 </table></div>
@@ -1202,6 +1202,10 @@ correlations="AUTO", split="AUTO", lump_groups=0, viscosity="CSP", ift="DANESH",
 <tr>
 <td><code>fa.Fluid.preset("Natural gas")</code></td>
 <td>One of the app's example fluids; <code>fa.presets()</code> lists their names.</td>
+</tr>
+<tr>
+<td><code>fa.Fluid.from_black_oil(api=35, gor=150, T=90, gas_gravity=0.75, bubble_point=200, bo=None, stages=None, n2=None, co2=None, h2s=None, gas=None, oil=None, gor_field=False, eos="PR78", …)</code></td>
+<td>A fluid from black-oil data, as Input → Black-oil data (build 744 on). Units of that page: °API, GOR in Sm³/Sm³ (scf/STB with <code>gor_field=True</code>), °C, bar, Bo in m³/Sm³, mol % in the gas. <code>gas</code>, <code>oil</code>: measured gas composition and stock-tank oil light ends as <code>{id: mol %}</code>. Model arguments as for <code>fa.Fluid</code>. The fluid's <code>black_oil</code> has <code>matches</code> (data against the fluid), <code>notes</code> and <code>saturation</code>.</td>
 </tr>
 <tr>
 <td><code>oil.copy(eos="SRK", lumpGroups=6)</code></td>
@@ -1543,6 +1547,37 @@ better = reg.fluid             # the fluid with the regression applied
 <tr>
 <td><code>oil.black_oil_tables(path, T=…, stages=[(P, T), …], field=False, depletion="auto", …)</code></td>
 <td>ECLIPSE black-oil include file (PVTO, PVDG or PVTG, PVTW, DENSITY) and its CSV beside it; °C and bar. Returns a <strong>BlackOil</strong>: <code>eclipse</code>, <code>csv</code>, <code>preview</code> (table of the saturated values), <code>summary</code>, <code>warnings</code>.</td>
+</tr>
+<tr>
+<td><code>oil.olga_hydrate_file(path, P=(1.01325, 301, 21), name=None)</code></td>
+<td>OLGA hydrate curve (.hyd; CPA), 20 pressures over <code>P</code> (from 2 bar), as the OLGA page's button (build 744 on). Returns an <strong>OlgaFile</strong>: <code>name</code>, <code>text</code>, <code>summary</code> (with OLGA's INHIBCONC and INHIBITOR keywords).</td>
+</tr>
+<tr>
+<td><code>oil.olga_wax_file(path, P=…, T=…, name=None)</code></td>
+<td>OLGA wax file (.wax; SRK or PR): 10 pressures over <code>P</code>, 20 temperatures per pressure down to the lowest of <code>T</code>, the wax model of the Wax flash type (field <code>waxModel</code>: <code>"1997"</code> or <code>"1995"</code>). Returns an <strong>OlgaFile</strong>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flow-assurance lines</strong> (as drawn on the Envelope page; build 744 on)</p>
+<div class="scroll"><table class="kv">
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gas.hydrate_line(p_max=None)</code></td>
+<td>Hydrate formation line (CPA): 16 pressures from 2 bar to <code>p_max</code> (default: the phase envelope's highest pressure, 50–1000 bar), the fluid with its water, inhibitor and salinity (free water added if it has none). Returns a <strong>HydrateLine</strong>: <code>points</code> (T, P, structure, ice), <code>ice_line</code> (or None), <code>water_added</code>, <code>plot()</code>.</td>
+</tr>
+<tr>
+<td><code>oil.wax_line(p_max=None)</code></td>
+<td>Wax appearance line (SRK or PR): 12 pressures from 1 bar to <code>p_max</code>. A table of T and P.</td>
+</tr>
+<tr>
+<td><code>oil.asphaltene_line()</code></td>
+<td>Asphaltene onset lines from the Asphaltene flash type's inputs (SARA, or a measured onset): upper and lower onset pressure at 0, 20, …, 200 °C. A table of T, upper P, lower P (blank where there is none). Takes about a minute.</td>
 </tr>
 </tbody>
 </table></div>
@@ -2175,9 +2210,15 @@ P.L. Moses, J. Pet. Technol. 38 (1986) 715 (laboratory convention, option). Keyw
 <h2 id="whats-new">What's new<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
 <p><strong>18 December 2026</strong></p>
 <ul>
-<li><strong>Phase boundaries with water</strong>: on some isobars the scan could carry one liquid holding the oil and the water
+<li>
+<p><strong>Python</strong>: hydrate, wax and asphaltene lines, the OLGA hydrate (.hyd) and wax (.wax) files, and a fluid from
+  black-oil data.</p>
+</li>
+<li>
+<p><strong>Phase boundaries with water</strong>: on some isobars the scan could carry one liquid holding the oil and the water
   together from one temperature to the next (methane, decane and water at 5–22 bar); the three-phase flash now checks
-  every answer for this and recalculates it, so the scan finds vapour, oil and water there.</li>
+  every answer for this and recalculates it, so the scan finds vapour, oil and water there.</p>
+</li>
 <li><strong>P–H diagram with water</strong>: the boundary lines, vapour-fraction lines and isotherms use the steam-table water
   enthalpy, as the flash results do, so a PT or PH result lies on the diagram.</li>
 </ul>
