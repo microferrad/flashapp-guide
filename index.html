@@ -250,12 +250,26 @@ docs/BLACK_OIL.md.</p>
 <td>Automatic (Pedersen)</td>
 </tr>
 <tr>
+<td>Heavy end (with Pedersen's correlations)</td>
+<td>Automatic, Levelled, As published</td>
+<td>Automatic: levelled with PR78, as published with SRK and PR76</td>
+</tr>
+<tr>
 <td>Lumping</td>
 <td>None, 3, 4, 6, 8 or 10 groups</td>
 <td>None (6 groups with PC-SAFT)</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>Heavy end.</strong> Pedersen's correlation for the slope m of the alpha function (and so the acentric factor of each
+fraction) rises with molar mass up to about C40 and then falls, for PR to almost zero at C80. The heaviest fractions
+then behave as more volatile than they are: their mole fractions in the vapor fall to a minimum near C55 and rise
+again to C80. <em>Levelled</em> keeps Pedersen's m up to about C23 and lets it level off smoothly, so it can never fall. It
+gives clearly better dew points for gas condensates with both equations of state; oil bubble points come out about
+3 % lower with SRK and about 0.5 % lower with PR78. <em>Automatic</em> therefore levels m with PR78 and keeps it as published
+with SRK and with PR76 (offered mainly for the asphaltene model, whose published parameters go with Pedersen's published
+correlations). (Keeping m rising up to C40 and only then holding it is not an option: in CO2-swelled oils the equation of
+state then splits off a heavy liquid that the measurements do not show.)</p>
 <p>Lumping makes calculations faster on long analyses at a small cost in accuracy. With PC-SAFT it is the other way
 round: choosing PC-SAFT sets 6 groups, which gave better results than no lumping (see Models). Regression to PVT data (see below)
 needs the Pedersen correlations.</p>
@@ -1655,11 +1669,11 @@ and 35 °C, reservoir temperature 90 °C; no bubble point.</p>
 <li>Enter API <code>35</code>, gas gravity <code>0.75</code>, GOR <code>150</code>, reservoir temperature <code>90</code>, separator stages <code>40 35</code>. Tap
    <strong>Convert</strong>.</li>
 <li>The table shows the data matched (API 35.0, gas gravity 0.750, GOR 150.0) and what the fluid gives for the data
-   you left out: <strong>bubble point 230.3 bar</strong> and <strong>Bo 1.448 m³/Sm³</strong> at 90 °C.</li>
-<li>Tap <strong>Use this fluid</strong>. The Input page now holds C1 48.38, C2 5.052, C3 5.692, iC4 0.934, nC4 3.191, iC5 1.162,
-   nC5 1.862, nC6 2.691 mol % and a C7+ of 31.04 mol %, M 244.3 g/mol, density 0.8706 g/cm³ (the C7+ molar mass is
+   you left out: <strong>bubble point 226.4 bar</strong> and <strong>Bo 1.451 m³/Sm³</strong> at 90 °C.</li>
+<li>Tap <strong>Use this fluid</strong>. The Input page now holds C1 48.39, C2 5.047, C3 5.687, iC4 0.934, nC4 3.190, iC5 1.162,
+   nC5 1.862, nC6 2.691 mol % and a C7+ of 31.04 mol %, M 244.3 g/mol, density 0.8711 g/cm³ (the C7+ molar mass is
    Cragoe's from the API, as no bubble point was given).</li>
-<li>Check: flash type <strong>Bubble P</strong> at 90 °C gives 230.27 bar. Had the report given a bubble point, the app would have
+<li>Check: flash type <strong>Bubble P</strong> at 90 °C gives 226.40 bar. Had the report given a bubble point, the app would have
    adjusted the C7+ molar mass to it.</li>
 </ol>
 <h3 id="example-2-hydrate-formation">Example 2: hydrate formation</h3>
@@ -1771,8 +1785,8 @@ less water: that is the figure a dehydration specification needs.</p>
 <ol>
 <li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong>; flash type <strong>Wax</strong>; pressure <code>100</code> bar, temperature <code>0</code> °C,
    shear rate <code>30</code> 1/s. Model: Rønningsen et al. (1997), the default.</li>
-<li><strong>Calculate</strong>. Wax appears below <strong>8.79 °C</strong> at 100 bar. At 0 °C: 0.424 wt% wax (0.0967 mol%), molar mass 337.5
-   g/mol, 0.33 vol% of oil + wax; oil viscosity 0.834 cP without wax and <strong>0.986 cP</strong> with the wax suspended at 30 1/s.</li>
+<li><strong>Calculate</strong>. Wax appears below <strong>9.47 °C</strong> at 100 bar. At 0 °C: 0.394 wt% wax (0.0893 mol%), molar mass 340.1
+   g/mol, 0.30 vol% of oil + wax; oil viscosity 0.820 cP without wax and <strong>0.959 cP</strong> with the wax suspended at 30 1/s.</li>
 <li>The Envelope tab's P–T diagram now has the brown wax line.</li>
 </ol>
 <h3 id="example-6-scale-in-a-mixed-water">Example 6: scale in a mixed water</h3>
@@ -1858,17 +1872,17 @@ less water: that is the figure a dehydration specification needs.</p>
 <h3 id="example-8-pvt-experiments-and-regression">Example 8: PVT experiments and regression</h3>
 <ol>
 <li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong> and open ⋮ <strong>PVT experiments</strong>.</li>
-<li><strong>CME</strong> at 82.2 °C, pressures <code>350 300 250 200 150 100</code>: bubble point <strong>262.75 bar</strong>; V/Vsat 0.978, 0.990,
-   1.017, 1.117, 1.314, 1.776.</li>
-<li><strong>DL</strong> at 82.2 °C, pressures <code>250 200 150 100 50 1.01325</code>: Bo 1.757, 1.598, 1.469, 1.359, 1.257, 1.035 and Rs
-   250.3, 189.9, 140.5, 98.3, 60.5, 0 Sm³/Sm³; stock-tank oil 0.890 g/cm³.</li>
-<li><strong>Separator test</strong> at 82.2 °C with stages <code>50 40</code> and <code>5 25</code>: Bo at saturation <strong>1.612</strong>, total GOR <strong>216.6
+<li><strong>CME</strong> at 82.2 °C, pressures <code>350 300 250 200 150 100</code>: bubble point <strong>257.38 bar</strong>; V/Vsat 0.976, 0.988,
+   1.010, 1.110, 1.306, 1.767.</li>
+<li><strong>DL</strong> at 82.2 °C, pressures <code>250 200 150 100 50 1.01325</code>: Bo 1.780, 1.612, 1.478, 1.364, 1.260, 1.035 and Rs
+   257.1, 193.9, 142.8, 99.5, 61.0, 0 Sm³/Sm³; stock-tank oil 0.890 g/cm³.</li>
+<li><strong>Separator test</strong> at 82.2 °C with stages <code>50 40</code> and <code>5 25</code>: Bo at saturation <strong>1.616</strong>, total GOR <strong>216.4
    Sm³/Sm³</strong>, stock-tank oil 0.867 g/cm³.</li>
 <li>Regression, with illustrative measurements (made up for this example): on the CME, a measured saturation pressure
    of <code>252</code> bar and the rows <code>300 0.988</code> and <code>200 1.090</code>; <strong>Use in regression</strong> on. Open <strong>Regression to PVT data</strong>,
-   choose only <strong>c2 (Tc)</strong> and run it: the objective falls from 0.0024 to 0.00019 in 5 iterations, c2 goes from 97.36
-   to −234.8 (the largest C7+ Tc change is 14.8 %, within the ±20 % limit). <strong>Apply to the fluid</strong>: the CME now gives
-   a bubble point of 251.1 bar. Tuning more parameters than the data can support (here one saturation pressure and two
+   choose only <strong>c2 (Tc)</strong> and run it: the objective falls from 0.00078 to 0.00016 in 4 iterations, c2 goes from 97.36
+   to −75.0 (the largest C7+ Tc change is 7.7 %, within the ±20 % limit). <strong>Apply to the fluid</strong>: the CME now gives
+   a bubble point of 251.2 bar. Tuning more parameters than the data can support (here one saturation pressure and two
    volumes) brings a warning.</li>
 </ol>
 <h3 id="example-9-fluid-tables-for-olga-pipesim-and-a-reservoir-simulator">Example 9: fluid tables for OLGA, PIPESIM and a reservoir simulator</h3>
@@ -1879,10 +1893,10 @@ less water: that is the figure a dehydration specification needs.</p>
 <li><strong>PIPESIM</strong>: same fluid and grid, ⋮ <strong>PIPESIM (.pvt)</strong>: of the 441 points, 124 are two-phase (vapor/liquid1), 210
    single-phase gas and 107 single-phase liquid ("ambiguous": their values fill both column sets).</li>
 <li><strong>Black-oil tables</strong>: choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong> (82.2 °C), open ⋮ <strong>Black-oil tables
-   (ECLIPSE)</strong>, enter separator stages <code>50 40; 5 25</code> and leave the rest empty. <strong>Make tables</strong>: bubble point 262.75
-   bar, GOR through the separators 216.6 Sm³/Sm³, stock-tank oil 867.3 kg/m³, gas 0.898 kg/m³; 16 PVTO Rs nodes
-   and a 22-row PVDG. At the bubble point Bo is 1.612 and Rs 216.6 — the separator test's of Example 8. The preview
-   table runs down to 1 atm (Bo 1.035, μo 2.24 cP).</li>
+   (ECLIPSE)</strong>, enter separator stages <code>50 40; 5 25</code> and leave the rest empty. <strong>Make tables</strong>: bubble point 257.38
+   bar, GOR through the separators 216.4 Sm³/Sm³, stock-tank oil 866.7 kg/m³, gas 0.898 kg/m³; 16 PVTO Rs nodes
+   and a 22-row PVDG. At the bubble point Bo is 1.616 and Rs 216.4 — the separator test's of Example 8. The preview
+   table runs down to 1 atm (Bo 1.036, μo 2.23 cP).</li>
 </ol>
 <h3 id="example-10-mercury-in-a-gas-and-its-condensate">Example 10: mercury in a gas and its condensate</h3>
 <p>A gas field produces 100 µg/Sm³ of mercury. Where does it go in the separator, and in a chilled plant?</p>
@@ -1933,11 +1947,11 @@ less water: that is the figure a dehydration specification needs.</p>
 <p>Does PC-SAFT change the answer for a reservoir oil? Take the oil whose gas–oil interfacial tension Firoozabadi et
 al. (1988) measured at 82.2 °C (Pedersen et al. 2024, Table 10.23).</p>
 <ol>
-<li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong>: PR78, 82.2 °C, 200 bar. <strong>Calculate</strong>: 21.4 mol % vapor; the
-   liquid density is 698.8 kg/m³.</li>
+<li>Choose <strong>Reservoir oil (Firoozabadi et al. 1988)</strong>: PR78, 82.2 °C, 200 bar. <strong>Calculate</strong>: 20.2 mol % vapor; the
+   liquid density is 694.7 kg/m³.</li>
 <li>Open <strong>Models</strong> and choose <strong>PC-SAFT</strong> under Equation of state; Lumping becomes 6 groups. <strong>Calculate</strong> again:
    28.8 mol % vapor, liquid density 727.8 kg/m³.</li>
-<li>Flash type <strong>Bubble P</strong>: PR78 gives 262.7 bar, PC-SAFT 319.9 bar.</li>
+<li>Flash type <strong>Bubble P</strong>: PR78 gives 257.4 bar, PC-SAFT 319.9 bar.</li>
 <li>Which is right? The measured interfacial tension at 263 bar is 1.3 mN/m, so the oil still has gas there: its
    bubble point is above 263 bar. Flash at <code>263</code> bar: with PR78 the oil is a single liquid; with PC-SAFT it is two
    phases (15.3 mol % vapor) with an interfacial tension of 1.26 mN/m (Danesh).</li>
@@ -2209,12 +2223,12 @@ P.L. Moses, J. Pet. Technol. 38 (1986) 715 (laboratory convention, option). Keyw
 <tr>
 <td>PC-SAFT PVT experiments</td>
 <td>Pedersen et al. (2024) Ch. 3 fluids, 6 lump groups</td>
-<td>Oil saturation pressures −1.9 % and +0.5 % (PR78 −8.9 % and −6.6 %); DL oil density 0.7 %; gas38 dew point +1 %, gas315 +14 %</td>
+<td>Oil saturation pressures −1.9 % and +0.5 % (PR78 −9.5 % and −7.1 %); DL oil density 0.7 %; gas38 dew point +1 %, gas315 +14 %</td>
 </tr>
 <tr>
 <td>PC-SAFT saturation pressures</td>
 <td>Ten fluids of Pedersen et al., 47 points with and without injection gas</td>
-<td>10.8 % mean deviation (PR78 10.3 %); CO2–C7+ k_ij tuned to these points</td>
+<td>10.8 % mean deviation (PR78 9.5 %); CO2–C7+ k_ij tuned to these points</td>
 </tr>
 <tr>
 <td>Mercury solubility</td>
@@ -2274,6 +2288,13 @@ answers.</p>
   liquid of nearly the same composition may be shown as one liquid, with the note that the liquid is unstable.</li>
 </ul>
 <h2 id="whats-new">What's new<a class="back" href="#contents" aria-label="Back to contents">Contents ↑</a></h2>
+<p><strong>31 December 2026</strong></p>
+<ul>
+<li><strong>Heavy end of the C7+ characterisation</strong>: with PR78 the acentric factor of the heaviest fractions is now levelled
+  instead of falling beyond C40, so their vapor mole fractions fall steadily with carbon number; better dew points for
+  gas condensates. SRK keeps Pedersen's published form by default (better oil bubble points). New choice "Heavy end" on
+  the characterisation card (Python: <code>heavy_end=</code>).</li>
+</ul>
 <p><strong>29 December 2026</strong></p>
 <ul>
 <li><strong>OLGA keyword format</strong>: the OLGA page can write the fluid tables in OLGA's keyword format as well as the fixed
